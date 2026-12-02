@@ -2,7 +2,7 @@
 
 Due at the start of project week.
 
-Fill in all seven sections below. Sections 2 to 6 are the five things the brief asks this document to carry, and section 5 is where requirement 6 expects each of your three design strategies named with the class that implements it. Sections 1 and 7 are the first and last steps of your share-out, written down ahead of time.
+Fill in all six sections below. Sections 2 to 6 are the five things the brief asks this document to carry, and section 5 is where requirement 6 expects each of your three design strategies named with the class that implements it. Section 1 is the first step of your share-out, written down ahead of time.
 
 Write it so that another developer could build your system from it without
 asking you a single question.
@@ -61,9 +61,3 @@ The options you saw, and how you settled it. A decision about something you
 chose *not* to build counts.
 
 [Your decision here]
-
-## 7. What you would change if you started again
-
-Write this section on Day 5, once your system is built: what you would change if you started again, and why.
-
-[Your change here]
