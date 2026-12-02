@@ -27,20 +27,19 @@ talk to each other through interfaces you decide on. The hard part is no longer
 getting the code to run. The hard part is deciding which object is responsible
 for what, and that decision is what this project assesses.
 
-Keep this application in a good state as you go, because you will see it again.
-When Mod 3 starts, you will hand your design document to an AI model, ask it to
-build a new feature for the system you are about to write by hand, and your job
-then will be to find what the model got wrong. A design document that is vague
-produces generated code you cannot judge, so the clarity you put in now is what
-makes that exercise possible later.
+Keep this application in a good state as you go: `main` has to run, and you
+will demo it live. Keep `DESIGN.md` in a good state too. A design document is
+worth exactly what another person could build from it without asking you a
+question, and a vague one produces work you have no way to judge.
 
 ## AI Use on This Project
 
 **Tutor mode is the mode for this project.** You write every line you submit.
-Quarter 1 is the quarter where code is written by hand, and this is the last
-project in it — in Quarter 2 the AI moves from tutor to implementer and your job
-moves to specifying and verifying. The skill being built here is the one that
-makes that possible: deciding which object is responsible for what.
+The reason is not that AI is off-limits. It is that the skill this project
+builds — deciding which object is responsible for what — is the skill that makes
+delegating to a model possible at all. You cannot judge work you could not have
+specified yourself, and you cannot specify a system you have never had to take
+apart and put back together.
 
 So ask it a hundred questions. How does a `@property` setter refuse a value.
 Why does your subclass's `__init__` lose the parent's attributes. Which of your
@@ -57,8 +56,7 @@ of a chat and it will hold for the rest of the conversation:
 > Do not write the final function, algorithm, or code implementation.
 
 There is a further rule for `DESIGN.md`, in [Deliverables](#deliverables): you
-have to be able to defend every line of it, because in Mod 3 you will hand it
-to a model and judge what it builds.
+have to be able to defend every line of it.
 
 You own every line either way, and you will be asked to explain it.
 
@@ -219,10 +217,10 @@ asking you a single question.
 encouraged to use it. Ask a model to find a relationship your diagram is
 missing, to tell you which responsibility is ambiguous, or to argue the other
 side of your design decision. Do not ask it to produce the diagram. You have to
-be able to defend every line, because in Mod 3 you will hand this document to
-a model, ask it to build a new feature from it, and find what it got wrong. A
-document you did not reason through gives you nothing to judge the output
-against.
+be able to defend every line, and a document you did not reason through is one
+you cannot defend. It leaves you nothing to judge against either: hand a vague
+design to anyone, a teammate or a model, and you cannot tell whether what comes
+back is what you meant.
 
 Practice saying it out loud. You will be asked to explain this system and defend
 the decisions inside it, and the explanation you want in that moment is the one
@@ -498,7 +496,7 @@ In the share-out:
 | Storing relationship data on an entity | A loan's due date belongs to the loan, not to the item and not to the member. That is what the intermediary object is for. |
 | Making every attribute public | Ask of each one: would the system break if this held a wrong value? If yes, protect it. |
 | Subclasses that differ only by a string | A subclass earns its place by behaving differently. If every method is identical, you wanted an attribute. |
-| Asking AI to draw your UML | Ask it to find what your diagram is missing. You cannot defend a design you did not reason through, and in Mod 3 you will have to. |
+| Asking AI to draw your UML | Ask it to find what your diagram is missing. You cannot defend a design you did not reason through, and you will have to defend this one. |
 | `if isinstance(...)` branching on subtype | Move the differing behavior into the subclasses and call the method. That is polymorphism doing the work. |
 | Letting any object change another's status | Status changes go through a method on the object that owns the status, so the rules run every time. |
 | Building all five features, then testing | Build one feature, run it, commit, move on. |
