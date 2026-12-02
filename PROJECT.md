@@ -193,18 +193,20 @@ Not graded, not required. This is where to go once your required work runs.
 
 ## Deliverables
 
-**1. `DESIGN.md`, due at the start of project week.** Five things:
+**1. `DESIGN.md`, due at the start of project week.** Six things:
 
-1. A **UML class diagram**. Draw it by hand and photograph it, or write it as
+1. **The stakeholder's problem**, in your own words, in two sentences. This is
+   also the first step of your share-out.
+2. A **UML class diagram**. Draw it by hand and photograph it, or write it as
    text. Mark every attribute `+` public or `-` non-public (one whose name
    begins with `_`).
-2. **One line per class**: what data it owns, and what it can do.
-3. **One line per relationship**: which class knows about which, whether that is
+3. **One line per class**: what data it owns, and what it can do.
+4. **One line per relationship**: which class knows about which, whether that is
    one-way or bidirectional, and why.
-4. **The three design strategies** you used, each named with its class, and one
+5. **The three design strategies** you used, each named with its class, and one
    sentence on your higher-order function: which form you chose and what it
    bought you.
-5. **One design decision you struggled with**, the options you saw, and how you
+6. **One design decision you struggled with**, the options you saw, and how you
    settled it. A decision about something you chose *not* to build counts —
    "`Loan` could have been a `@dataclass`, and here is why it is not" is a good
    answer. Being able to explain the option you rejected is the point, because an
@@ -245,9 +247,10 @@ this order:
 4. The design decision you struggled with, and how you settled it.
 5. What you would change if you started again.
 
-Every step except the live demo should already be written in `DESIGN.md`. You are not
-preparing new material; you are saying out loud what you already decided, which
-is also what the module assessment asks you to do.
+Every step except the live demo is already written down. Steps 1, 2, and 4 are
+sections of `DESIGN.md`; step 5 is the first prompt in `REFLECTIONS.md`. You are
+not preparing new material; you are saying out loud what you already decided,
+which is also what the module assessment asks you to do.
 
 ## Setup
 
@@ -461,9 +464,11 @@ Both live in `tests/` and pass when `pytest` is run from the project root.
 
 In `REFLECTIONS.md`, respond to both prompts in 150-250 words each.
 
-1. Describe one design decision where you chose between two reasonable
-   structures. What did you choose, what did you give up, and what would make you
-   choose differently next time?
+1. Look back at how you built this, not at what you built. Pick one part of your
+   development process — how you approached testing, how you used branches, the
+   order you built features in, how you organized your code, how you spent your
+   time or decided what to build first. What would you do differently if you
+   started again, and why?
 2. Explain one Mod 2 concept you understand more deeply after building this, in
    plain terms, and point to the place in your code where it earns its keep.
 
