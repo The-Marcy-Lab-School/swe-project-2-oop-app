@@ -28,7 +28,7 @@ getting the code to run. The hard part is deciding which object is responsible
 for what, and that decision is what this project assesses.
 
 Keep this application in a good state as you go: `main` has to run, and you
-will demo it live. Keep `DESIGN.md` in a good state too. A design document is
+will demo it live. Keep `docs/DESIGN.md` in a good state too. A design document is
 worth exactly what another person could build from it without asking you a
 question, and a vague one produces work you have no way to judge.
 
@@ -192,7 +192,7 @@ Not graded, not required. This is where to go once your required work runs.
 
 ## Deliverables
 
-**1. `DESIGN.md`, due at the start of project week.** Six things:
+**1. `docs/DESIGN.md`, due at the start of project week.** Six things:
 
 1. **The stakeholder's problem**, in your own words, in two sentences. This is
    also the first step of your share-out.
@@ -233,7 +233,7 @@ you already wrote here.
 that: what your system does, how to run it, and a usage example, written for
 someone who has never seen it. It is the first thing anyone looks at.
 
-**4. `REFLECTIONS.md`**, two responses of 150-250 words each. Prompts are in
+**4. `docs/REFLECTIONS.md`**, two responses of 150-250 words each. Prompts are in
 [Project Grading](#project-grading).
 
 **5. A five-minute share-out**, presented on the share-out day. Five steps, in
@@ -462,7 +462,7 @@ Both live in `tests/` and pass when `pytest` is run from the project root.
 
 ### Reflection and Presentation (4 points)
 
-In `REFLECTIONS.md`, respond to both prompts in 150-250 words each.
+In `docs/REFLECTIONS.md`, respond to both prompts in 150-250 words each.
 
 1. Look back at how you built this, not at what you built. Pick one part of your
    development process — how you approached testing, how you used branches, the
@@ -553,7 +553,7 @@ git push
 
 1. Push your work to `main` and confirm the application runs from a fresh clone.
 2. Run `pytest` from the project root and confirm both required tests pass.
-3. Confirm `DESIGN.md`, `REFLECTIONS.md`, and `README.md` are all present and
+3. Confirm `docs/DESIGN.md`, `docs/REFLECTIONS.md`, and `README.md` are all present and
    polished.
 4. Open a pull request to your instructor for feedback.
 5. Bring your five steps to the share-out, ready to demonstrate a refusal live.
