@@ -433,6 +433,32 @@ the fellow worked the way you would have. "I built Section 4's reports before
 `place()` because they only needed Placement" is full marks. "It was hard but I
 figured it out" is not.
 
+## The template problem
+
+Fellows get this by clicking **"Use this template"**, not by cloning. That makes
+the repo's root the thing they receive, and right now the root holds this plan.
+
+**A template copy made today would hand every fellow this document** — the
+grading order, the reference-checker calibration, the marking discriminators,
+the reasoning about what we decided not to assess. `starter/` exists so the two
+could sit side by side while we worked, and that was the right call for drafting,
+but it cannot ship.
+
+Three ways out:
+
+| Option | What happens |
+| --- | --- |
+| **A separate repo** — `swe-project-2-four-hour-app` | `starter/`'s contents become its root. This plan stays here as a working branch and never merges. Fellows template from the new repo. **My recommendation:** the five-day and four-hour projects are different assessments, and one template cannot be both. |
+| **Replace this repo's `main`** | `starter/` is promoted to the root and the five-day project is gone from `main`. Only right if the five-day version is being retired. |
+| **Keep one repo, move the plan** | The plan goes to Notion or a private repo, `starter/` is promoted to the root. Works, but then `main` is the four-hour project and the five-day one only exists in history. |
+
+All three need the same mechanical step: **`starter/`'s contents move to the
+repository root**, so a fellow's copy opens on `PROJECT.md` and `src/`, with no
+instructor material anywhere in it.
+
+Nothing is blocked on this — the project is finished and verified where it
+stands. But it has to be settled before any fellow is pointed at a template.
+
 ## Still open
 
 - This whole document, including **Grading**, comes out of `README.md` before

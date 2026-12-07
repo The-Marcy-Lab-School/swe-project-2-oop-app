@@ -34,15 +34,25 @@ actually is.
 
 ## Setup steps (about 15 minutes)
 
-1. Clone your repo.
-2. `python3 -m venv .venv` and activate it.
-3. `pip install pytest`
-4. Run `pytest`. You should see **2 passed, 2 skipped**.
-5. Run `python src/cli.py`. The menu should appear and the volunteers should
-   list. Most options will say "not written yet" — that is correct.
+1. Go to the template repository and click **"Use this template"**. Set
+   yourself as the owner and give it a descriptive name. This makes your own
+   copy — you are not working in the template.
+2. Clone **your** copy down to your computer.
+3. Create and activate a virtual environment:
 
-If any of those five steps fails, put your hand up now. Do not start until all
-five work.
+   ```sh
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+4. `pip install pytest`
+5. Run `pytest` from the project root. You should see **2 passed, 2 skipped**.
+6. Run `python src/cli.py`. The menu should appear and the four volunteers
+   should list. Most options will say "not written yet" — that is correct, and
+   it is what you are here to change.
+
+If any of those six steps fails, put your hand up now. Do not start the work
+until all six work.
 
 ## Read before you type
 
@@ -113,7 +123,8 @@ Sections 1, 2, 4 and 5 have no reference file.
 
 ## What you hand in
 
-1. **The code**, pushed to `main`, running from a fresh clone.
+1. **The code**, pushed to `main` in your own copy of the repo, and working
+   from a fresh clone of it.
 2. **`pytest` passing.** The two given tests must still pass **even after you
    add your code**. They cover `volunteer.py`, which you do not touch, so if they
    ever go red something is wrong with your setup rather than your code.
