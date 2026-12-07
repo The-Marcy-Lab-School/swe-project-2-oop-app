@@ -11,12 +11,11 @@ without help, and rehearses the shape of a take-home interview.
 | | Decision |
 | --- | --- |
 | Paths | **One**, not two. The spec is handed over as fact for one path |
-| Domain | **The Homework Hub**, an after-school volunteer program. Checked: not used by the case study (venue tickets), the assignments, or the Yoodli exhibits. |
+| Domain | **The Homework Hub**, an after-school volunteer program. Checked: not used by the case study (venue tickets), the Mod 2 assignments, or the existing assessment exhibits. |
 | Higher-order functions | **Dropped.** Agreed with Ben from v1 of Mod2 that advanced functions and the fundamentals are enough. A forgotten parenthesis in `@requires_status("paid")` raises nothing, prints nothing, does nothing — a twenty-minute silent hole in a timed sitting. |
-| `DESIGN.md` and the UML | **Dropped.** Fellows receive a spec instead. The design *reasoning* is assessed by the conceptual questions. |
-| `REFLECTIONS.md` and the share-out | **Dropped.** Yoodli allows for reflection on project |
+| `DESIGN.md` and the UML | **Dropped.** Fellows receive a spec instead. The design *reasoning* is assessed outside the build. |
+| `REFLECTIONS.md` and the share-out | **Dropped.** Reflection on the project is assessed separately. |
 | Worked `@property` | **Provided.** Syntax recall is noise in four hours. |
-| Weighting | **Proposed: project 60%, Yoodli 40%.** Not settled. The build is the larger signal, but 40% is enough that a fellow who ran out of time and still understands the system is not written off — which is the whole reason the questions exist. |
 
 ## What fellows build in four hours
 
@@ -201,7 +200,7 @@ point. A fellow who never reaches it still has three working methods.
 | --- | --- |
 | Case study | **A venue and its events** — so the library is *not* the case study |
 | Assignments | Boro Bikes, a bike share |
-| Yoodli exhibits | A gym's memberships · a rec center's court bookings · a food order |
+| Assessment exhibits | A gym's memberships · a rec center's court bookings · a food order |
 | Project paths | Borough Food Rescue · The Library of Things |
 
 Between the bike share, the gym and the courts, "sign a thing out and bring it
@@ -270,10 +269,11 @@ R1–R6 from the old nine.
 Eleven of twelve are pytest-visible. That is the point: this instrument measures
 what a test can see, and leaves judgment to the part built for judgment.
 
-### Assessed by the conceptual questions instead
+### Assessed outside the build
 
 Evaluate and Analyze objectives. A fellow shows these by reasoning for three
-minutes; building them instead costs forty.
+minutes; building them instead costs forty. They are assessed by the conceptual
+questions, which live in Notion.
 
 | Skill | A fellow must be able to… | From |
 | --- | --- | --- |
@@ -289,25 +289,7 @@ minutes; building them instead costs forty.
 Skills 9–12, 15, 16, 18, 19 (already *assignment only*); 21–23 and 33
 (decorators and higher-order functions); 29 and 30 (UML and spec writing).
 
-## The conceptual questions
-
-Five categories, three questions each, drawn **one per category**. Spoken through
-Yoodli, **outside the four hours** — the build budget has no room, and a fellow
-answering with code half-written answers badly for reasons unrelated to what they
-know.
-
-**They live in Notion**, in *F26 SWE Module Projects* under **Mod 2 Yoodli
-Conceptual Questions**, with the full grading notes. They are deliberately not in
-this repository: it is public, so a branch is world-readable, and a fellow who
-knows the five category names knows most of the shape of each answer.
-
-The scoring rule, since it governs the design: **every question is scored on
-whether the fellow names a cost of the option they chose**, not on whether they
-pick the answer we would pick. No code is shown; a fellow may offer an example
-and gets credit for it.
-
 ## Still open
 
-- **Weighting** — 60/40 proposed, not settled.
 - Internal notes and this whole document come out of `README.md` before any
   merge to `main`.
