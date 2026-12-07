@@ -26,7 +26,7 @@ One path. Four classes.
 | 1 | The entity superclass and **two subclasses** | **Write from nothing.** `super().__init__()`, one attribute of its own per subclass, and two methods each subclass answers differently. |
 | 2 | The **intermediary** | **Write from nothing.** Holds both entities plus a status. Three transitions, each refusing an invalid move with a message instead of performing it. |
 | 3 | The **coordinator** | **Finish four methods started for them.** Two reports, a return, and the action with both refusals. |
-| 4 | The worked-example entity | **Nothing. Provided complete.** |
+| 4 | `Volunteer` | **Nothing — this one is written for them.** They do not edit it. It is in the starter so they can see a finished validating `@property`, because the spec asks them to write one of their own on a different class. |
 
 Plus **one validating `@property`** they write, and **two pytest tests**.
 
@@ -62,8 +62,11 @@ a fellow knows they are behind without asking:
 
 ## What we give them, and why
 
-**The rule: provide everything the objectives do not assess, and leave unwritten
-everything they do.** Anything else is time stolen from the thing being measured.
+**Fellows are assessed here on the most crucial applied objectives** — the ones
+that are invisible unless they write the code themselves. Those are the only
+things left unwritten. Everything else is written for them. The conceptual
+objectives are assessed separately, outside the build, so nothing in these four
+hours needs to reach for them.
 
 Every file is in one of three states, and the words are chosen to need no
 explaining:
@@ -104,25 +107,22 @@ def check_out(self, volunteer, session):
     raise NotImplementedError("Write this method.")
 ```
 
-Three reasons that beats an empty file. It puts the spec at the exact place a
-fellow is working, so they are not flipping between two documents. It matches the
-shape of a real take-home. And the raised error makes an unattempted method
-**loud** — an empty function silently returns `None` and can pass a weak test,
-which flatters a fellow who did nothing and misleads the grader.
+**Why not just an empty file?** The description sits where the fellow is
+working, so they are not flipping between two documents. And the raised error
+makes an unattempted method **loud** — an empty function returns `None`, which
+can pass a weak test and hide that nothing was written.
 
-**Why the worked `@property` is given.** Decorator syntax recall is noise. A
-fellow who understands validation but cannot remember whether it is
-`@limit.setter` or `@setter.limit` loses twenty-five minutes to a syntax error
-and we learn nothing. The risk is mechanical copying; the mitigation is that the
-rule they must write is a **different shape** — the given one is a numeric bound,
-the one the spec asks for is a state check. Copying the syntax works, copying the
-logic does not.
+**Why the worked `@property` is given.** Remembering whether it is
+`@limit.setter` or `@setter.limit` is not what we are measuring, and a fellow can
+lose twenty-five minutes to that typo. They still write their own: the given rule
+is a numeric bound, the one they write is a state check — so copying the syntax
+works and copying the logic does not.
 
-**`README.md`, scaled down** to four questions, replacing the old README and
-`REFLECTIONS.md` both: how do I run it; which class owns the rule that refuses
-the main action and which line performs it; name one thing you would change
-about the design you were handed; **what is not finished**. The last one matters
-most in a timed assessment — it gives partial credit a place to live.
+**`README.md`** is four questions, replacing the old README and `REFLECTIONS.md`
+both: how to run it; which class owns the rule that refuses the main action and
+which line performs it; one thing they would change about the design they were
+handed; and **what is not finished**. The last one gives partial credit somewhere
+to live.
 
 ### The reference folder
 
