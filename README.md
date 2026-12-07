@@ -14,6 +14,8 @@ without help, and rehearses the shape of a take-home interview.
 | Domain | **The Homework Hub**, an after-school volunteer program. Checked: not used by the case study (venue tickets), the Mod 2 assignments, or the existing assessment exhibits. |
 | Higher-order functions | **Not required.** Agreed with Ben from v1 of Mod2 that advanced functions and the fundamentals are enough. A forgotten parenthesis in `@requires_status("paid")` raises nothing, prints nothing, does nothing — a twenty-minute silent hole in a timed sitting. They reappear as the second **If you finish early** item, where nothing depends on getting them right. |
 | `REFLECTIONS.md` and the share-out | **Dropped.** Reflection on the project is assessed separately. |
+| Marks | **30 points, section by section.** `DESIGN.md` section 5 is worth **2** — at 1 point for fifteen minutes a fellow under time pressure correctly skips it, and skipping it loses the thing we wanted it for. |
+| The instructor rubric | **Stays on this branch.** `docs/RUBRIC-INSTRUCTOR.md` is the same 30 points fellows see, plus the grading order and the reference check, so it is reviewable here alongside everything it marks. |
 | Worked `@property` | **Provided** on `Volunteer`. Syntax recall is noise in four hours. Fellows still write their own on `Session`. |
 | `DESIGN.md` and the UML | **No longer written from scratch, but still updated.** Sections 1–4 are given: the requirements as a product developer wrote them up, with the diagram as expected. **Section 5 is theirs**, filled in at the end — they **redraw the diagram to match the code they actually wrote**, say why each thing changed, and name the feature request that was hardest to turn into classes. Authoring a design document costs forty-five minutes and grades slowly; correcting one costs fifteen and cannot be faked without having built the thing. |
 
@@ -332,4 +334,11 @@ hours, and **the two given tests still pass with a full solution in place**.
 ## Still open
 
 - Internal notes and this whole document come out of `README.md` before any
-  merge to `main`.
+  merge to `main`. `docs/RUBRIC-INSTRUCTOR.md` and
+  `scripts/check_reference_use.py` stay — they are instructor material, not
+  fellow material, and `starter/` is what fellows receive.
+- Whether the reference folder is announced at the sixty-minute mark, written
+  into the brief from the start, or handed out on request. The brief currently
+  takes the second option. `scripts/check_reference_use.py` makes the record
+  independent of what a fellow declares, so this is a question about how to
+  tell them rather than about how we find out.
