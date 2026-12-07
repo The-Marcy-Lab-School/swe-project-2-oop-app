@@ -123,24 +123,25 @@ for a different volunteer. There is nowhere else for it to live.
 
 ## 5. What you actually built
 
-**Fill this in at the end, in the last fifteen minutes.** It is not a
-reflection, it is a correction: the diagram above is a guess made before the
-code existed, and you are the only person who knows how it really came out.
+**Fifteen minutes, at the end.** This is not a reflection. Sections 1 to 4 were
+written before any code existed, by someone who had talked to the director but
+had not built anything. You are the only person who knows how those
+requirements actually turned into classes, and this is where you say so.
 
-**5a. Where your code differs from the diagram above.** One line per
-difference. An attribute you added, a method you named differently, a class you
-split or merged, something in the diagram you did not build.
+**5a. Where your code differs from the diagram in section 4.** One line per
+difference — an attribute you added, a method you named differently, a class you
+split or merged, something in the diagram you did not build. A reason for each.
 
 | Diagram says | Your code does | Why |
 | --- | --- | --- |
 |  |  |  |
 
-**5b. One thing you would change about the design you were handed**, and why.
-You did not choose this design. Now that you have built it, say where it is
-wrong.
+**5b. Which feature request was hardest to turn into classes, and why.** Point
+at one of the five in section 2 and say what was not obvious about it: what the
+requirement did not tell you, and what you decided.
 
-**5c. What is not finished.** Be specific — a method name and what it does not
-do yet is worth more than "I ran out of time."
+**5c. One thing you would change about the design you were handed.** You did not
+choose this design. Now that you have built it, say where it is wrong.
 
-**5d. Did you use anything from `reference/`?** If so, name the file. This costs
-you that section's points and nothing else.
+**5d. What is not finished.** Be specific. A method name and what it does not do
+yet is worth more than "I ran out of time".

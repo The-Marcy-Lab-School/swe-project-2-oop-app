@@ -60,11 +60,12 @@ a fellow knows they are behind without asking:
 
 ```py
 # ============================================================
-#  SECTION 4 of 5  —  about 50 minutes
+#  SECTION 3 of 5  —  about 50 minutes
 #
 #  If you pass 60 minutes here, copy reference/placement.py
-#  in and move on to Section 5. Say in docs/DESIGN.md 5d that
-#  you used it. Nothing after this works without it.
+#  in and move on. Three of the four Program methods need
+#  this, so do not leave it empty. Note in README.md that
+#  you used it.
 # ============================================================
 ```
 
@@ -126,10 +127,9 @@ lose twenty-five minutes to that typo. They still write their own: the given rul
 is a numeric bound, the one they write is a state check — so copying the syntax
 works and copying the logic does not.
 
-**`README.md`** shrinks to one question: how do I run it. Everything that used
-to be in it, and everything `REFLECTIONS.md` used to ask, now lives in
-`docs/DESIGN.md` section 5 — which is better, because it puts the correction next
-to the diagram it corrects.
+**`README.md`** shrinks to two questions: how do I run it, and did you use
+anything from `reference/`. Everything `REFLECTIONS.md` used to ask now lives in
+`docs/DESIGN.md` section 5, next to the diagram it corrects.
 
 ### The given tests must never break
 
@@ -191,8 +191,17 @@ methods. A fellow who never writes `Placement` has almost nothing. So there is
 **What it is.** One finished, working Python file. Nothing imports it and nothing
 uses it until a fellow copies its contents into `src/placement.py`.
 
-**How a fellow uses it.** Past that section's sixty minutes: copy it in, note it
-in `docs/DESIGN.md` section 5d, carry on.
+**How a fellow uses it.** Past that section's sixty minutes: copy it in, answer
+`README.md` question 2 saying they used it, carry on. The declaration is in
+`README.md` rather than `DESIGN.md` so it sits next to "how do I run it" and is
+the first thing a grader reads.
+
+**And we can see it without being told.** `scripts/check_reference_use.py`
+compares a submission against the reference with comments and docstrings
+stripped, so deleting the header or renaming a variable does not hide a copy.
+Tested: 100% on a verbatim copy, 93.8% on one with renamed variables and
+methods, 38.4% on independent work of the same behavior. The declaration is a
+courtesy; the script is the record, and it lives in the instructor rubric.
 
 **What it costs them.** That section scores **zero**, and every other section
 scores normally. Taking it at minute 60 and finishing the rest beats burning
@@ -287,6 +296,38 @@ questions, which live in Notion.
 
 Skills 9–12, 15, 16, 18, 19 (already *assignment only*); 21–23 and 33
 (decorators and higher-order functions); 29 and 30 (UML and spec writing).
+
+## What is built
+
+Everything a fellow receives is in `starter/`. Everything in it was run before
+being committed: `pytest` gives **2 passed, 2 skipped** on a fresh clone, and
+`python src/cli.py` opens the menu and lists volunteers with nothing written yet.
+
+| | |
+| --- | --- |
+| `starter/PROJECT.md` | The brief. Setup, the first fifteen minutes, the five sections in order, what not to edit, what to hand in, extra credit, common mistakes. |
+| `starter/RUBRIC.md` | **30 points, fellow-facing.** They delete it before submitting. |
+| `starter/README.md` | Two questions: how to run it, and whether they used the reference. |
+| `starter/docs/DESIGN.md` | Sections 1–4 given, section 5 theirs. |
+| `starter/src/` | `volunteer.py`, `cli.py`, `seed.py` given · `session.py` theirs · `placement.py`, `program.py` started |
+| `starter/tests/` | `test_example.py` given and green · `test_program.py` two skips |
+| `starter/reference/placement.py` | The one reference file. |
+| `docs/RUBRIC-INSTRUCTOR.md` | Not fellow-facing. Same 30 points, plus the grading order and the reference check. |
+| `scripts/check_reference_use.py` | The reference checker. |
+
+**The 30 points.** Section 1 (the subclasses) 7 · Section 2 (the property) 5 ·
+Section 3 (the intermediary) 6 · Section 4 (the coordinator) 7 · Section 5
+(tests) 3 · `DESIGN.md` section 5 **2** · Craft −1 to −3.
+
+Each section is marked on its own, so nothing is withheld because something else
+is unfinished. Three finished sections beat five half-finished ones, which is the
+behavior the time boxes are trying to produce.
+
+**It was built and completed end to end before being committed**, so the starter
+is known to be finishable and the API is known to be consistent. The checks that
+matter: both refusals fire and leave nothing behind, the session report runs over
+mixed subtypes with no type check, a refused placement costs the volunteer no
+hours, and **the two given tests still pass with a full solution in place**.
 
 ## Still open
 
