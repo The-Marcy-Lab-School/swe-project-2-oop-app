@@ -2,15 +2,37 @@
 
 **Four hours. On your own. No AI.**
 
-A product developer has already talked to the Homework Hub's director, written
-up what she needs, and drawn the class diagram. All of it is in
-[`docs/DESIGN.md`](docs/DESIGN.md). Your job is to build it, and at the end to
-say where your code turned out different from the diagram you were handed.
+## The situation
 
-You are not designing this system. You are implementing a design, which is most
-of what the job actually is.
+**The Homework Hub** is a fictional after-school tutoring program. Its director
+runs homework help at two community centers and three school cafeterias — about
+forty volunteers and a couple of hundred kids over a term — and the whole thing
+is tracked in a group chat and on a clipboard.
 
-## Before the clock starts
+**The problem she needs solved.** Two things go wrong constantly:
+
+- **Volunteers get double-booked.** Two people think they have the same Wednesday
+  slot, or nobody does, and twelve kids turn up to a session with no adult.
+- **Volunteers burn out.** The ones who say yes to everything quit within weeks,
+  and when they go she loses them *and* all of their students at once.
+
+She is not asking for an app. She is asking for something that will not let her
+double-book a session and will not let her overload a volunteer.
+
+**What you have been given.** A product developer has already interviewed her.
+They turned what she said into five numbered feature requests, wrote every rule
+down as a number, and drew a class diagram showing how they expect it to be
+built. All of that is in [`docs/DESIGN.md`](docs/DESIGN.md), sections 1 to 4.
+
+**Your job.** Translate those requirements into working Python. Then, at the end,
+**update the design document** so it describes the system you actually built
+rather than the one the product developer imagined.
+
+You are not designing this system. You are implementing someone else's design and
+reporting back on what it turned out to be — which is most of what the job
+actually is.
+
+## Setup steps (about 15 minutes)
 
 1. Clone your repo.
 2. `python3 -m venv .venv` and activate it.
@@ -19,43 +41,45 @@ of what the job actually is.
 5. Run `python src/cli.py`. The menu should appear and the volunteers should
    list. Most options will say "not written yet" — that is correct.
 
-If any of those five steps fails, put your hand up now. Do not start until they
-all work.
+If any of those five steps fails, put your hand up now. Do not start until all
+five work.
 
-## The first fifteen minutes: do not type
+## Read before you type
 
 Read `docs/DESIGN.md` sections 1 to 4. Then run `python src/cli.py`, choose
-option 5, and follow what happened in the code: `cli.py` called `Program`, which
-read the volunteers that `seed.py` made out of `volunteer.py`.
+option 5, and follow what just happened in the code: `cli.py` called `Program`,
+which read the volunteers that `seed.py` built out of `volunteer.py`.
 
-Fellows who start typing at minute one are the ones who run out of time at
-minute 200. The design is already written; your advantage is understanding it
-before you touch anything.
+The design is already made. Understanding it before you touch anything is your
+whole advantage.
 
-## What to build, in this order
+## What to build
 
-Each file you open tells you how long it should take and what to do if you run
-over. **Work in the order the sections are numbered.** They are ordered so that
-if you run out of time, what you did finish still counts.
+**Sections build on each other, so do them in this order.** Each file tells you
+how long it should take and what to do if you run over.
 
-| # | File | About | What |
+| # | File | About | What to write |
 | --- | --- | --- | --- |
-| 1 | `src/session.py` | 50 min | `Session`, `OneToOne`, `SmallGroup` |
-| 2 | `src/session.py` | 25 min | The `volunteer` property, with rule R3 |
-| 3 | `src/placement.py` | 50 min | `Placement` and its three transitions |
-| 4 | `src/program.py` | 50 min | Four methods, in the order given |
+| 1 | `src/session.py` | 50 min | `Session`, plus `OneToOne` and `SmallGroup` |
+| 2 | `src/session.py` | 25 min | The `volunteer` property: **refuse a second volunteer on a session that already has one** |
+| 3 | `src/placement.py` | 50 min | `Placement`, and three methods that each **refuse unless the status is still `scheduled`** |
+| 4 | `src/program.py` | 50 min | Four methods, in the order they appear in the file |
 | 5 | `tests/test_program.py` | 25 min | Two tests |
 
-Then **fifteen minutes** on `docs/DESIGN.md` section 5 — where you **redraw the
-class diagram as your code actually is** and say what changed — and commit.
+Then **15 minutes** on `docs/DESIGN.md` section 5, where you redraw the class
+diagram as your code actually is and say what changed.
+
+Every rule has a number — R1 to R7 — and they are all listed in
+`docs/DESIGN.md` **section 3**. The files point you at the ones they need.
 
 ### Files you must not edit
 
 `src/volunteer.py` · `src/cli.py` · `src/seed.py` · `tests/test_example.py` ·
-`pytest.ini` · `docs/DESIGN.md` sections 1–4
+`pytest.ini` · `docs/DESIGN.md` sections 1 to 4
 
-`src/volunteer.py` is worth reading twice. It is the only finished example of a
-validating `@property` here, and Section 2 asks you to write one of your own.
+**Read `src/volunteer.py` twice.** It is the only finished example of a
+validating `@property` in this repo, and Section 2 asks you to write one of your
+own.
 
 ## If you get stuck
 
@@ -66,54 +90,56 @@ feels like a Python problem is a "what is supposed to happen" problem, and
 **Run the program.** `python src/cli.py` works at every stage. Anything
 unwritten says so and hands you back the menu.
 
-**Past the time on the file, move on.** A half-finished Section 3 and a finished
-Section 4 beats a perfect Section 3 and nothing else. You are not marked on
-finishing; you are marked on each piece you got working.
+**Past the time on the file, move on.** A half-finished Section 3 plus a
+finished Section 4 beats a perfect Section 3 and nothing else.
 
-**`reference/placement.py`.** Section 3 is the one part that everything else
-needs, so there is a finished copy of it in the repo. If you are more than 60
-minutes into Section 3 and still stuck, copy it into `src/placement.py` and keep
-going. **Using it costs you the points for Section 3 and nothing else** — every
-later section still scores in full. Say so in `README.md`, in the line that asks.
+### The reference file
 
-Taking it when you are stuck is the right call, not a failure. Spending three
-hours on one file is the failure.
+If you are 60 to 70 minutes into **Section 3** and still cannot get it working:
+write in `README.md` what you did get working, then copy
+`reference/placement.py` into `src/placement.py` and carry on.
+
+It costs you Section 3's points and nothing else. Every later section still
+scores in full. Taking it when you are stuck is the right call; spending three
+hours on one file is not.
+
+Sections 1, 2, 4 and 5 have no reference file.
 
 ## What you hand in
 
 1. **The code**, pushed to `main`, running from a fresh clone.
-2. **`pytest` passing.** The two given tests must still pass. They cover
-   `volunteer.py`, which you do not touch, so if they ever go red something is
-   wrong with your setup rather than your code.
-3. **`docs/DESIGN.md` section 5**, filled in — including the **updated
-   diagram**. Copy the one from section 4 and change it to match your code.
-   Leave section 4's copy alone, so the two can be read side by side.
-4. **`README.md`**, answered. Two questions, including whether you used the
-   reference file.
+2. **`pytest` passing.** The two given tests must still pass **even after you
+   add your code**. They cover `volunteer.py`, which you do not touch, so if they
+   ever go red something is wrong with your setup rather than your code.
+3. **`docs/DESIGN.md` section 5**, including the **updated diagram**. Copy the
+   one from section 4 and change it to match your code. Leave section 4's copy
+   alone, so the two can be read side by side.
+4. **`README.md`**, answered in full. It asks how to run it, whether you used the
+   reference file, and a few questions about how you worked.
 5. **Delete `RUBRIC.md`** before you submit.
 
-## If you finish early
+## If you finish early (OPTIONAL)
 
-Not graded. Do not start any of these until everything above is done and
-committed.
+**None of this is graded.** Do not start any of it until everything above is
+done and committed.
 
 1. **Add a menu command** to `src/cli.py` that calls a method you wrote, and
    check its input the way the other options do.
-2. **Write a decorator.** All three methods in `placement.py` start with the
-   same status check. Replace it with one decorator that refuses the call from
-   the wrong status.
-3. **Propose a sixth feature.** The director asked for five. Write up a sixth
-   she did not ask for but would want, in the style of section 2, and show
-   where it would sit in your diagram.
+2. **Write a decorator.** All three methods in `placement.py` begin with the same
+   status check. Replace it with one decorator that refuses the call when the
+   status is wrong.
+3. **Propose a sixth feature.** The director asked for five. Write up a sixth she
+   did not ask for but would want, in the style of `docs/DESIGN.md` section 2,
+   and show where it would sit in your diagram.
 
 ## Common ways this goes wrong
 
-| Mistake | Instead |
+| Mistake | What to do instead |
 | --- | --- |
-| Typing before reading `docs/DESIGN.md` | Fifteen minutes reading saves an hour of rework |
-| Working on whichever part looks interesting | Go in section order. Later sections depend on earlier ones. |
-| Checking what kind of session you are holding | Each kind answers `description()` its own way. No `isinstance()`, no `type()`. |
-| A refusal that prints a message and then does the thing anyway | Check first, change second. A refusal must leave everything as it was. |
-| Changing a status by assigning to it | Statuses change through methods, so the rules run every time. |
-| Spending an hour on the first thing that broke | Past the file's time, move on. |
-| Writing all five sections, then running it | Run `python src/cli.py` after every section. |
+| Writing code before reading `docs/DESIGN.md` | Read sections 1 to 4 first. You cannot implement a design you have not read, and nothing in the build is guesswork. |
+| Starting with whichever section looks most interesting | Go 1, 2, 3, 4, 5. Section 4 calls the code you write in Sections 1 and 3. |
+| In `session_report()`, asking **which kind** of session you are holding — `if isinstance(session, OneToOne): ... elif isinstance(session, SmallGroup): ...` | Just call `session.description()`. `OneToOne` and `SmallGroup` each have their own version, so each one answers correctly without being asked what it is. If you are checking the type, Section 1 was wasted. |
+| A refusal that prints a message and then does the thing anyway | Check the rule **first**, change the data **second**. After a refusal, every value must be exactly what it was before. |
+| Changing a status by assigning to it — `placement._status = "held"` | Call `placement.mark_held()`. Statuses change through methods so the rule runs every time. That is also why `status` has no setter. |
+| Spending an hour on the first thing that broke | Past the time written on the file, note where you got to and move to the next section. |
+| Writing all five sections and running it for the first time at the end | Run `python src/cli.py` after every section. |

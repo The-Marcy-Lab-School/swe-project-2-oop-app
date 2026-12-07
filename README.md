@@ -14,8 +14,8 @@ without help, and rehearses the shape of a take-home interview.
 | Domain | **The Homework Hub**, an after-school volunteer program. Checked: not used by the case study (venue tickets), the Mod 2 assignments, or the existing assessment exhibits. |
 | Higher-order functions | **Not required.** Agreed with Ben from v1 of Mod2 that advanced functions and the fundamentals are enough. A forgotten parenthesis in `@requires_status("paid")` raises nothing, prints nothing, does nothing — a twenty-minute silent hole in a timed sitting. They reappear as the second **If you finish early** item, where nothing depends on getting them right. |
 | `REFLECTIONS.md` and the share-out | **Dropped.** Reflection on the project is assessed separately. |
-| Marks | **30 points, section by section.** `DESIGN.md` section 5 is worth **2** — at 1 point for fifteen minutes a fellow under time pressure correctly skips it, and skipping it loses the thing we wanted it for. |
-| The instructor rubric | **Stays on this branch.** `docs/RUBRIC-INSTRUCTOR.md` is the same 30 points fellows see, plus the grading order and the reference check, so it is reviewable here alongside everything it marks. |
+| Marks | **32 points, section by section.** `DESIGN.md` section 5 and `README.md` are worth **2** each — at 1 point apiece a fellow under time pressure correctly skips them, and skipping them loses the thing we wanted them for. |
+| The instructor rubric | **Stays on this branch.** `docs/RUBRIC-INSTRUCTOR.md` is the same 32 points fellows see, plus the grading order and the reference check, so it is reviewable here alongside everything it marks. |
 | Worked `@property` | **Provided** on `Volunteer`. Syntax recall is noise in four hours. Fellows still write their own on `Session`. |
 | `DESIGN.md` and the UML | **No longer written from scratch, but still updated.** Sections 1–4 are given: the requirements as a product developer wrote them up, with the diagram as expected. **Section 5 is theirs**, filled in at the end — they **redraw the diagram to match the code they actually wrote**, say why each thing changed, and name the feature request that was hardest to turn into classes. Authoring a design document costs forty-five minutes and grades slowly; correcting one costs fifteen and cannot be faked without having built the thing. |
 
@@ -129,9 +129,12 @@ lose twenty-five minutes to that typo. They still write their own: the given rul
 is a numeric bound, the one they write is a state check — so copying the syntax
 works and copying the logic does not.
 
-**`README.md`** shrinks to two questions: how do I run it, and did you use
-anything from `reference/`. Everything `REFLECTIONS.md` used to ask now lives in
-`docs/DESIGN.md` section 5, next to the diagram it corrects.
+**`README.md`** asks five short questions worth 2 points: how to run it, what
+works and what does not, whether they used the reference, what order they built
+in and whether they changed their mind, and the hardest part and how they worked
+it out. The last two are the only record of *how* a fellow worked rather than
+what they produced, which a finished repo cannot show. The design reflection
+stays in `docs/DESIGN.md` section 5, next to the diagram it corrects.
 
 ### The given tests must never break
 
@@ -308,18 +311,18 @@ being committed: `pytest` gives **2 passed, 2 skipped** on a fresh clone, and
 | | |
 | --- | --- |
 | `starter/PROJECT.md` | The brief. Setup, the first fifteen minutes, the five sections in order, what not to edit, what to hand in, extra credit, common mistakes. |
-| `starter/RUBRIC.md` | **30 points, fellow-facing.** They delete it before submitting. |
-| `starter/README.md` | Two questions: how to run it, and whether they used the reference. |
+| `starter/RUBRIC.md` | **32 points, fellow-facing.** They delete it before submitting. |
+| `starter/README.md` | Five questions, worth 2 points: how to run it, what works and what does not, whether they used the reference, what order they built in and whether they changed their mind, and the hardest part and how they worked it out. |
 | `starter/docs/DESIGN.md` | Sections 1–4 given, section 5 theirs: the redrawn diagram, why each change, the hardest feature request, one thing they would change, what is unfinished. |
 | `starter/src/` | `volunteer.py`, `cli.py`, `seed.py` given · `session.py` theirs · `placement.py`, `program.py` started |
 | `starter/tests/` | `test_example.py` given and green · `test_program.py` two skips |
 | `starter/reference/placement.py` | The one reference file. |
-| `docs/RUBRIC-INSTRUCTOR.md` | Not fellow-facing. Same 30 points, plus the grading order and the reference check. |
+| `docs/RUBRIC-INSTRUCTOR.md` | Not fellow-facing. Same 32 points, plus the grading order and the reference check. |
 | `scripts/check_reference_use.py` | The reference checker. |
 
-**The 30 points.** Section 1 (the subclasses) 7 · Section 2 (the property) 5 ·
+**The 32 points.** Section 1 (the subclasses) 7 · Section 2 (the property) 5 ·
 Section 3 (the intermediary) 6 · Section 4 (the coordinator) 7 · Section 5
-(tests) 3 · `DESIGN.md` section 5 **2** · Craft −1 to −3.
+(tests) 3 · `DESIGN.md` section 5 **2** · `README.md` **2** · Craft −1 to −3.
 
 Each section is marked on its own, so nothing is withheld because something else
 is unfinished. Three finished sections beat five half-finished ones, which is the

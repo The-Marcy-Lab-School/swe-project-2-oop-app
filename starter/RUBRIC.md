@@ -1,4 +1,4 @@
-# Rubric — 30 points
+# Rubric — 32 points
 
 **Delete this file before you submit.**
 
@@ -57,6 +57,13 @@ half-finished ones.
 | --- | --- |
 | 1 | **5a and 5b**: the diagram is redrawn to match the code you actually wrote, with a reason for each change. An honest "nothing changed" with a reason counts. |
 | 1 | **5c, 5d and 5e**: the feature request that was hardest to turn into classes, one thing you would change about the design, and a specific statement of what is unfinished |
+
+## `README.md` — 2 points
+
+| Pts | For |
+| --- | --- |
+| 1 | **Q1, Q2 and Q3**: it runs from the commands you give, and your account of what works and whether you used the reference matches what we find |
+| 1 | **Q4 and Q5**: a real answer about how you worked — an order you changed and why, or a specific problem and what you actually did about it |
 
 ## Craft — not a section, applied across the whole thing
 

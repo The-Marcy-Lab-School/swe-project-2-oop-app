@@ -37,6 +37,11 @@ a copy. Calibration from testing:
 | 80–93% | Read both side by side before deciding. |
 | under 50% | Their own work, even where the behavior matches. |
 
+**`README.md` question 3 is the cross-check.** Run the script before reading
+their answer, then compare. The first `README.md` point is partly for their
+account of what works matching what you find, so a fellow whose Q2 and Q3 are
+accurate earns it and one who overclaims does not.
+
 **This does not depend on the fellow declaring it.** `README.md` question 2 asks
 them to, and answering honestly costs them nothing beyond the same 6 points — but
 the script is the record. A fellow who used it and said so and a fellow who used
@@ -48,10 +53,11 @@ section 4's and read the delta — that is the fastest honest summary of what th
 built that exists. 5d tells you what they think is wrong with the design, and 5e
 tells you where to stop looking.
 
-## The 30 points
+## The 32 points
 
 Identical to `starter/RUBRIC.md`. Section 1 — 7 · Section 2 — 5 · Section 3 — 6 ·
-Section 4 — 7 · Section 5 (tests) — 3 · `DESIGN.md` section 5 — 2 · Craft — −1 to −3.
+Section 4 — 7 · Section 5 (tests) — 3 · `DESIGN.md` section 5 — 2 ·
+`README.md` — 2 · Craft — −1 to −3.
 
 ## Marking notes
 
@@ -79,8 +85,14 @@ different from section 4 and drew it accurately gets the point; a fellow who
 copied section 4 back unchanged while their code plainly differs does not. An
 honest "nothing changed, and here is why" gets it.
 
-**What is diagnostic rather than scored.** Section 5 is worth 2 points, but it is
-the most useful thing in the submission: the diagram delta plus 5c show how a
-fellow turned a written requirement into classes, which is the thing a four-hour
-code sample cannot show on its own. Read it even when the code is obviously
-strong or obviously weak.
+**`README.md` questions 4 and 5, the second point.** Mark it on whether the
+answer is specific, not on whether the fellow worked the way we would have. "I
+built Section 4's reports before `place()` because they only needed Placement" is
+full marks. "It was hard but I figured it out" is not.
+
+**What is diagnostic rather than scored.** Section 5 and `README.md` 4–5 are
+worth 3 points between them, but they are the most useful part of the
+submission: the diagram delta, 5c, and how they actually worked show how a
+fellow turned a written requirement into classes under time pressure, which is
+the thing a four-hour code sample cannot show on its own. Read them even when
+the code is obviously strong or obviously weak.
