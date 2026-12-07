@@ -104,7 +104,7 @@ explaining:
 
 | File | State | Why |
 | --- | --- | --- |
-| `docs/DESIGN.md` | **Given in part** | Sections 1–4 are written for them: the stakeholder's problem in their own words, the feature requests a product developer translated it into, every rule as a number, and the class diagram as expected. **Section 5 is theirs, filled in at the end** — where their code differs from the diagram, one thing they would change about the design they were handed, what is unfinished, and whether they used `reference/`. In a four-hour build this document is load-bearing: one ambiguity in it costs a fellow twenty minutes they cannot get back. |
+| `docs/DESIGN.md` | **Given in part** | Sections 1–4 are written for them: the stakeholder's problem in their own words, the feature requests a product developer translated it into, every rule as a number, and the class diagram as expected. **Section 5 is theirs, filled in at the end** — **5a** the updated diagram, **5b** why each thing changed, **5c** one thing about the design they would change. Nothing in it repeats `README.md`. In a four-hour build this document is load-bearing: one ambiguity in it costs a fellow twenty minutes they cannot get back. |
 | `src/cli.py` | **Given** | The whole menu loop and every `input()` validation. Mod 1 organization, not Mod 2: forty-five minutes that prove nothing about OOP. |
 | `src/seed.py` | **Given** | Starting data. A program with no data looks broken, and "is it me or is it empty" burns the orientation window. |
 | `src/volunteer.py` | **Given** | **The worked example** — a non-public attribute behind a validating `@property` that raises `ValueError`, plus a `__repr__`. |
@@ -173,8 +173,10 @@ Not graded, and nothing below is worth starting unless everything above is done.
    three transition methods with one decorator that refuses from the wrong status.
    This is the one place decorators appear in the scoped project, and it is
    deliberately optional.
-3. **Go further in `docs/DESIGN.md` section 5.** Redraw the diagram as your code
-   actually is, rather than listing the differences from the one you were given.
+3. **Propose a sixth feature.** The director asked for five; write up a sixth
+   they did not ask for but would want, in the style of `docs/DESIGN.md`
+   section 2, and show where it would sit in the diagram. Updating the diagram
+   is no longer an extra — it is 5a.
 
 ## The dependency problem
 
@@ -210,7 +212,7 @@ methods. A fellow who never writes `Placement` has almost nothing. So there is
 uses it until a fellow copies its contents into `src/placement.py`.
 
 **How a fellow uses it.** Past that section's sixty minutes: copy it in, answer
-`README.md` question 2 saying they used it, carry on. The declaration is in
+`README.md` question 3 saying they used it, carry on. The declaration is in
 `README.md` rather than `DESIGN.md` so it sits next to "how do I run it" and is
 the first thing a grader reads.
 
