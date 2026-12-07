@@ -144,6 +144,11 @@ the subclasses, one for the intermediary. Real code that satisfies the spec.
 Nothing imports them and nothing uses them until a fellow chooses to copy one
 into their own file.
 
+`reference/session.py` deliberately **leaves out the `@property` from Section
+3** — it sets the plain attribute and marks the line where the property goes.
+Without that, a fellow taking the Section 2 reference would get Section 3 free,
+and the property is the one thing we decided never to hand over.
+
 **How a fellow uses it.** Past that section's sixty minutes: copy the file's
 contents into their own file, write one line in their `README.md` saying they
 used it, carry on with the next section.
@@ -203,8 +208,8 @@ everything burns out in three weeks and drops every student at once.
 | --- | --- |
 | Worked example | `Volunteer`, with a weekly-hours limit behind a validating property |
 | Superclass, two subclasses | `Session`, with `OneToOne` and `SmallGroup` |
-| What they answer differently | How many students it seats, how long it runs |
-| Intermediary | `Placement` — a volunteer, a session, and a status: `scheduled`, `held`, `missed` |
+| What they answer differently | `hours_for_volunteer()` and `description()`. A one-to-one is 1 hour and names its student; a group is 2 hours and names its subject and its cap. |
+| Intermediary | `Placement` — a volunteer, a session, and a status: `scheduled`, `held`, `missed`, `cancelled` |
 | Coordinator | `Program` |
 | Refusal 1 | The session is already staffed |
 | Refusal 2 | The volunteer is at their weekly-hours limit |
