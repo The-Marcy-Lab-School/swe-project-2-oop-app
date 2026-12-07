@@ -10,15 +10,12 @@ without help, and rehearses the shape of a take-home interview.
 
 | | Decision |
 | --- | --- |
-| Paths | **One**, not two. The spec is handed over as fact, so two paths means two specs to get airtight and double the chance the broken one is what half the room drew. |
+| Paths | **One**, not two. The spec is handed over as fact for one path |
 | Domain | **The Homework Hub**, an after-school volunteer program. Checked: not used by the case study (venue tickets), the assignments, or the Yoodli exhibits. |
-| Higher-order functions | **Dropped.** Ben on PR #5: an advanced extension, and the fundamentals are enough. A forgotten parenthesis in `@requires_status("paid")` raises nothing, prints nothing, does nothing — a twenty-minute silent hole in a timed sitting. |
+| Higher-order functions | **Dropped.** Agreed with Ben from v1 of Mod2 that advanced functions and the fundamentals are enough. A forgotten parenthesis in `@requires_status("paid")` raises nothing, prints nothing, does nothing — a twenty-minute silent hole in a timed sitting. |
 | `DESIGN.md` and the UML | **Dropped.** Fellows receive a spec instead. The design *reasoning* is assessed by the conceptual questions. |
-| `REFLECTIONS.md` and the share-out | **Dropped.** Yoodli carries them. |
+| `REFLECTIONS.md` and the share-out | **Dropped.** Yoodli allows for reflection on project |
 | Worked `@property` | **Provided.** Syntax recall is noise in four hours. |
-| Conceptual questions | **Spoken, through Yoodli.** One artifact per fellow, no scheduling problem. |
-| Fellows see the categories in advance | **No.** The category name gives away most of the answer's shape. |
-| A correct definition with no tradeoff | **Scores zero.** Settled. |
 | Weighting | **Proposed: project 60%, Yoodli 40%.** Not settled. The build is the larger signal, but 40% is enough that a fellow who ran out of time and still understands the system is not written off — which is the whole reason the questions exist. |
 
 ## What fellows build in four hours
