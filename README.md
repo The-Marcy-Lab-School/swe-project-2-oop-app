@@ -20,7 +20,7 @@ invisible unless they write it, and hand over the rest.**
 | | Decision |
 | --- | --- |
 | Paths | **One**, not two. The spec is handed over as fact, so two paths means two specs to get airtight and double the chance the broken one is what half the room drew. |
-| Domain | **Not The Library of Things.** Recommendation below, needs your pick. |
+| Domain | **The Homework Hub**, an after-school volunteer program. Checked: not used by the case study (venue tickets), the assignments, or the Yoodli exhibits. |
 | Higher-order functions | **Dropped.** Ben on PR #5: an advanced extension, and the fundamentals are enough. A forgotten parenthesis in `@requires_status("paid")` raises nothing, prints nothing, does nothing — a twenty-minute silent hole in a timed sitting. |
 | `DESIGN.md` and the UML | **Dropped.** Fellows receive a spec instead. The design *reasoning* is assessed by the conceptual questions. |
 | `REFLECTIONS.md` and the share-out | **Dropped.** Yoodli carries them. |
@@ -38,7 +38,7 @@ One path. Four classes.
 | --- | --- | --- |
 | 1 | The entity superclass and **two subclasses** | **Write from nothing.** `super().__init__()`, one attribute of its own per subclass, and two methods each subclass answers differently. |
 | 2 | The **intermediary** | **Write from nothing.** Holds both entities plus a status. Three transitions, each refusing an invalid move with a message instead of performing it. |
-| 3 | The **coordinator** | **Complete four stubbed methods.** Two reports, a return, and the action with both refusals. |
+| 3 | The **coordinator** | **Finish four methods started for them.** Two reports, a return, and the action with both refusals. |
 | 4 | The worked-example entity | **Nothing. Provided complete.** |
 
 Plus **one validating `@property`** they write, and **two pytest tests**.
@@ -63,8 +63,8 @@ The clock starts when every machine can run the starter.
 The first fifteen minutes are not slack — starting to type before reading the
 spec is the most common four-hour failure.
 
-**The budget goes in the code.** Each stub opens with its own box, so a fellow
-knows they are behind without asking:
+**The budget goes in the code.** Each file they write opens with its own box, so
+a fellow knows they are behind without asking:
 
 ```py
 # ============================================================
@@ -82,44 +82,108 @@ failed. Minutes-on-this-section needs no arithmetic.
 
 ## What we give them, and why
 
-**The rule: provide everything the objectives do not assess, and stub everything
-they do.** Anything else is time stolen from the thing being measured.
+**The rule: provide everything the objectives do not assess, and leave unwritten
+everything they do.** Anything else is time stolen from the thing being measured.
 
-*Filenames below follow the recommended domain and change if the domain does.*
+Every file is in one of three states, and the words are chosen to need no
+explaining:
 
-| File | State | Why we provide it |
+- **Given** — written for them, not to be edited.
+- **Started** — the method names and a description of each are there; they write
+  the bodies.
+- **Theirs** — they write the whole file.
+
+*Filenames follow the recommended domain and change if the domain does.*
+
+| File | State | Why |
 | --- | --- | --- |
-| `docs/SPEC.md` | **complete** | The design, handed over: a text UML diagram, one line per class on what it owns, every relationship with its direction, every rule as a number. Replaces `DESIGN.md`. In a four-hour build the spec is load-bearing — one ambiguity costs a fellow twenty minutes they cannot get back. |
-| `src/cli.py` | **complete** | The whole menu loop and every `input()` validation. Mod 1 organization, not Mod 2: forty-five minutes that prove nothing about OOP. |
-| `src/seed.py` | **complete** | Starting data. A program with no data looks broken, and "is it me or is it empty" burns the orientation window. |
-| `src/tutor.py` | **complete** | **The worked example** — a non-public attribute behind a validating `@property` that raises `ValueError`, plus a `__repr__`. |
-| `pytest.ini` | **complete** | `pythonpath = src`. Verified: without it a test importing from `src/` dies at collection with `ModuleNotFoundError`, which is unrecoverable in a timed sitting. |
-| `tests/test_example.py` | **complete** | One passing test using `pytest.raises`. Green on minute one means a later red test is their code, not their setup. |
-| `reference/session.py`<br>`reference/placement.py` | **complete**, for the abandon point | The two load-bearing sections only. See below. |
-| `src/session.py` | **stub** | Theirs. Docstring names the three classes and the two methods each subclass overrides. |
-| `src/placement.py` | **stub** | Theirs. The status values are given as a module-level tuple; each transition is stubbed with a docstring saying what it must refuse. |
-| `src/program.py` | **two methods given, four stubbed** | Partly theirs. |
-| `tests/test_program.py` | **two named empty tests** | Theirs. Each docstring says what it must prove. |
+| `docs/SPEC.md` | **Given** | The design, handed over: a text UML diagram, one line per class on what it owns, every relationship with its direction, every rule as a number. Replaces `DESIGN.md`. In a four-hour build the spec is load-bearing — one ambiguity costs a fellow twenty minutes they cannot get back. |
+| `src/cli.py` | **Given** | The whole menu loop and every `input()` validation. Mod 1 organization, not Mod 2: forty-five minutes that prove nothing about OOP. |
+| `src/seed.py` | **Given** | Starting data. A program with no data looks broken, and "is it me or is it empty" burns the orientation window. |
+| `src/volunteer.py` | **Given** | **The worked example** — a non-public attribute behind a validating `@property` that raises `ValueError`, plus a `__repr__`. |
+| `pytest.ini` | **Given** | `pythonpath = src`. Verified: without it a test importing from `src/` dies at collection with `ModuleNotFoundError`, which is unrecoverable in a timed sitting. |
+| `tests/test_example.py` | **Given** | One passing test using `pytest.raises`. Green on minute one means a later red test is their code, not their setup. |
+| `reference/session.py`<br>`reference/placement.py` | **Given**, for use only if stuck | See **The reference folder** below. |
+| `src/session.py` | **Theirs** | The superclass and two subclasses. |
+| `src/placement.py` | **Started** | The status values are given as a list at the top; each transition has its name and a description of what it must refuse. |
+| `src/program.py` | **Started** | Two methods written, four left to write. |
+| `tests/test_program.py` | **Started** | Two test functions, named, each with a description of what it must prove. |
 
-**Why stubs rather than empty files.** A stub carries a signature, a docstring
-and `raise NotImplementedError`. It makes the spec unambiguous at the exact place
-a fellow is working, it matches the shape of a real take-home, and
-`NotImplementedError` makes an unattempted method loud — an empty function
-silently returns `None` and passes a weak test.
+**What a "Started" file actually looks like.** Each unwritten method has its name,
+its parameters, a short description of what it must do and what it must refuse,
+and one line that raises an error saying it has not been written yet:
 
-**Why the worked `@property` is provided.** Decorator syntax recall is noise. A
+```py
+def check_out(self, volunteer, session):
+    """Place a volunteer on a session.
+
+    Refuse if the session is already staffed.
+    Refuse if the volunteer is at their weekly-hours limit.
+    Return the new Placement if it worked, or None if it was refused.
+    """
+    raise NotImplementedError("Write this method.")
+```
+
+Three reasons that beats an empty file. It puts the spec at the exact place a
+fellow is working, so they are not flipping between two documents. It matches the
+shape of a real take-home. And the raised error makes an unattempted method
+**loud** — an empty function silently returns `None` and can pass a weak test,
+which flatters a fellow who did nothing and misleads the grader.
+
+**Why the worked `@property` is given.** Decorator syntax recall is noise. A
 fellow who understands validation but cannot remember whether it is
 `@limit.setter` or `@setter.limit` loses twenty-five minutes to a syntax error
 and we learn nothing. The risk is mechanical copying; the mitigation is that the
-rule they must write is a **different shape** — the provided one is a numeric
-bound, the one the spec asks for is a state check. Copying the syntax works,
-copying the logic does not.
+rule they must write is a **different shape** — the given one is a numeric bound,
+the one the spec asks for is a state check. Copying the syntax works, copying the
+logic does not.
 
 **`README.md`, scaled down** to four questions, replacing the old README and
 `REFLECTIONS.md` both: how do I run it; which class owns the rule that refuses
 the main action and which line performs it; name one thing you would change
 about the design you were handed; **what is not finished**. The last one matters
 most in a timed assessment — it gives partial credit a place to live.
+
+### The reference folder
+
+**What it is.** A folder called `reference/` holding **two finished, working
+Python files** — one for the subclasses, one for the intermediary. They are real
+code that satisfies the spec. Nothing in the program imports them, and nothing
+uses them, until a fellow chooses to copy one into their own file.
+
+**Why it exists.** Those two sections block later work. Without them there is no
+coordinator to build and nothing to report on. Rather than let a fellow lose
+three hours to being stuck on the first thing, they can take the finished version
+and keep going.
+
+**How a fellow uses it.** Past the section's sixty minutes: copy the matching
+file's contents into their own file, write one line in their `README.md` saying
+they used it, carry on with the next section.
+
+**What it costs them.** That section scores **zero**. Every later section scores
+normally. A fellow who takes one reference at minute 60 and finishes the rest
+scores far better than one who burns three hours on the first — which is the
+correct outcome, because noticing you are stuck and protecting the rest of your
+time is precisely what a take-home measures.
+
+**Why only two files.** A reference exists **only where something downstream
+depends on it.** Nothing else qualifies:
+
+| Section | Reference? | Why |
+| --- | --- | --- |
+| The subclasses | **yes** | Blocks the polymorphic report entirely |
+| The intermediary | **yes** | Blocks three of the coordinator's four methods |
+| The validating `@property` | **no** | Twenty-five minutes, one method, the module's signature skill. A fellow who cannot write it should not be handed it. |
+| The coordinator | **no** | Nothing downstream |
+| The tests | **no** | Nothing downstream |
+
+**Why it will not be abused.** Three things. The files are deliberately
+**minimum viable** — bare refusal messages, a plain `__repr__`, nothing more — so
+taking one unblocks you and buys you nothing elegant. They are in git from the
+first commit, so `git diff` shows exactly what a fellow wrote. And each one costs
+that section's points, so a system assembled from both scores near nothing.
+**A working program is not the grade** — graders read the `README.md` note and
+the diff before reading any code.
 
 ## The dependency problem
 
@@ -134,24 +198,10 @@ one, and the coordinator is downstream of everything:
 
 A fellow stuck at minute 60 was locked out of three hours. Three fixes.
 
-**1. A reference for the two load-bearing sections only — not one per section.**
-A reference exists **only where something downstream depends on it**:
-
-| Section | Reference? | Why |
-| --- | --- | --- |
-| The subclasses | **yes** | Blocks the polymorphic report entirely |
-| The intermediary | **yes** | Blocks three of the coordinator's four methods |
-| The validating `@property` | **no** | Twenty-five minutes, one method, the module's signature skill. A fellow who cannot write it should not be handed it. |
-| The coordinator | **no** | Nothing downstream |
-| The tests | **no** | Nothing downstream |
-
-Two things stop it becoming a shortcut. **A section built from a reference scores
-zero for that section, and everything downstream stays fully available** — so
-taking one at minute 60 and finishing the rest beats burning three hours, which
-is the correct outcome. And the references are deliberately **minimum viable**:
-bare messages, a plain `__repr__`, nothing more. Taking one unblocks you and buys
-you nothing elegant. They are in git from the first commit, so `git diff` shows
-exactly what a fellow wrote — **a working program is not the grade.**
+**1. A reference for the two sections that block later work** — not one per
+section. Described in full under **The reference folder** above: two finished
+files, usable past a section's sixty minutes, costing that section's points and
+leaving every later section fully available.
 
 **2. The tests requirement names no class.** "Write two tests against any part of
 the system you have built." A fellow who only finished the subclasses still earns
@@ -162,7 +212,7 @@ needing only the subclasses, then the report needing only the intermediary, then
 the return, then the action with both refusals last, since it is the convergence
 point. A fellow who never reaches it still has three working methods.
 
-## The domain — needs your pick
+## The domain
 
 ### Already used in Mod 2
 
@@ -176,29 +226,33 @@ point. A fellow who never reaches it still has three working methods.
 Between the bike share, the gym and the courts, "sign a thing out and bring it
 back" is well covered.
 
-### Recommended: The Homework Hub
+### The Homework Hub
 
 A volunteer tutoring program in two community centers and three school
-cafeterias, matching tutors to students who asked for help, currently run on a
-group chat and a clipboard. Two things keep going wrong: a tutor is
-double-booked and twelve kids sit with no adult, and a tutor who said yes to
+cafeterias, matching volunteers to middle schoolers who asked for help, currently run on a
+group chat and a clipboard. Two things keep going wrong: a volunteer is
+double-booked and twelve kids sit with no adult, and a volunteer who said yes to
 everything burns out in three weeks and drops every student at once.
 
 | Role | The Homework Hub |
 | --- | --- |
-| Worked example | `Tutor`, with a weekly-hours limit behind a validating property |
+| Worked example | `Volunteer`, with a weekly-hours limit behind a validating property |
 | Superclass, two subclasses | `Session`, with `OneToOne` and `SmallGroup` |
 | What they answer differently | How many students it seats, how long it runs |
 | Intermediary | `Placement` — a tutor, a session, a status: `scheduled`, `held`, `missed` |
 | Coordinator | `Program` |
 | Refusal 1 | The session is already staffed |
-| Refusal 2 | The tutor is at their weekly-hours limit |
+| Refusal 2 | The volunteer is at their weekly-hours limit |
 
 **Why.** Not a lending system and not an events system, so it collides with
 nothing above. It is education work, worth more on these fellows' résumés than
 inventory. And the refusals carry weight, which is what makes the
 guard-versus-edge-case reasoning land: refusing a tutor's twelfth hour is not
 bureaucracy, it stops one burned-out volunteer dropping twelve kids at once.
+
+**The entity is `Volunteer`, not `Tutor`, deliberately.** "Tutor mode" is already
+the Mod 2 term for how fellows may use AI, and Marcy's own tutors are people
+fellows go to for help. A `Tutor` class would collide with both.
 
 **The cost:** an hours limit is less visible than "on the shelf or not," so the
 spec must state the number and say plainly how hours are counted.
@@ -273,12 +327,6 @@ and gets credit for it.
 
 ## Still open
 
-- **The domain** — the recommendation above, or the alternative.
 - **Weighting** — 60/40 proposed, not settled.
-- The **Mod 2 Yoodli** Part A follow-up asks "tell me about the higher-order
-  function in your project," and exhibit C is a status decorator. Defensible as
-  is, since decorators are still taught in 2.6 and assessed in assignment 2-3 —
-  but that follow-up needs its **"If not"** version to become the default, since
-  no scoped project will have one.
 - Internal notes and this whole document come out of `README.md` before any
   merge to `main`.
