@@ -10,12 +10,12 @@ without help, and rehearses the shape of a take-home interview.
 
 | | Decision |
 | --- | --- |
-| Paths | **One**, not two. The spec is handed over as fact for one path |
+| Paths | **One**, not two. The requirements are handed over as fact for one path. |
 | Domain | **The Homework Hub**, an after-school volunteer program. Checked: not used by the case study (venue tickets), the Mod 2 assignments, or the existing assessment exhibits. |
-| Higher-order functions | **Dropped.** Agreed with Ben from v1 of Mod2 that advanced functions and the fundamentals are enough. A forgotten parenthesis in `@requires_status("paid")` raises nothing, prints nothing, does nothing — a twenty-minute silent hole in a timed sitting. |
-| `DESIGN.md` and the UML | **Dropped.** Fellows receive a spec instead. The design *reasoning* is assessed outside the build. |
+| Higher-order functions | **Not required.** Agreed with Ben from v1 of Mod2 that advanced functions and the fundamentals are enough. A forgotten parenthesis in `@requires_status("paid")` raises nothing, prints nothing, does nothing — a twenty-minute silent hole in a timed sitting. They reappear as the second **If you finish early** item, where nothing depends on getting them right. |
 | `REFLECTIONS.md` and the share-out | **Dropped.** Reflection on the project is assessed separately. |
-| Worked `@property` | **Provided.** Syntax recall is noise in four hours. |
+| Worked `@property` | **Provided** on `Volunteer`. Syntax recall is noise in four hours. Fellows still write their own on `Session`. |
+| `DESIGN.md` and the UML | **No longer written from scratch.** Sections 1–4 are given: the requirements as a product developer wrote them up, with the diagram as expected. **Section 5 is theirs**, filled in at the end — how their code differs from that diagram, and why. Authoring a design document costs forty-five minutes and grades slowly; correcting one costs fifteen and cannot be done without having built the thing. |
 
 ## What fellows build in four hours
 
@@ -26,9 +26,17 @@ One path. Four classes.
 | 1 | The entity superclass and **two subclasses** | **Write from nothing.** `super().__init__()`, one attribute of its own per subclass, and two methods each subclass answers differently. |
 | 2 | The **intermediary** | **Write from nothing.** Holds both entities plus a status. Three transitions, each refusing an invalid move with a message instead of performing it. |
 | 3 | The **coordinator** | **Finish four methods started for them.** Two reports, a return, and the action with both refusals. |
-| 4 | `Volunteer` | **Nothing — this one is written for them.** They do not edit it. It is in the starter so they can see a finished validating `@property`, because the spec asks them to write one of their own on a different class. |
+| 4 | `Volunteer` | **Nothing — it is already written and they do not touch it.** It is in the starter for two reasons: the program needs volunteers to exist before anything else works, and it is the one place a fellow can read a finished validating `@property` before writing their own on `Session`. |
 
-Plus **one validating `@property`** they write, and **two pytest tests**.
+Plus **two pytest tests**, and **one validating `@property` they write
+themselves**.
+
+There are two properties in this project and it is worth being clear about which
+is which. `Volunteer`'s is **given** — a weekly hour limit that refuses a
+negative number, a numeric bound. `Session`'s is **theirs** — refusing to staff a
+session that already has a volunteer, a state check. Same syntax, different kind
+of rule, so a fellow can copy the shape from the given one and still has to work
+out the logic of their own.
 
 ### The Time Allotment (4.5 hours with 0.5 hours for opening up project, getting directions, etc.)
 
@@ -37,14 +45,14 @@ time** — late arrivals, cloning, the virtual environment, one green `pytest`.
 
 | Minutes | Elapsed | Work |
 | --- | --- | --- |
-| 15 | 0:15 | Read the spec, trace one action through the provided code |
+| 15 | 0:15 | Read `docs/DESIGN.md` sections 1–4, trace one action through the given code |
 | 50 | 1:05 | The superclass and two subclasses |
 | 25 | 1:30 | The validating `@property` |
 | 50 | 2:20 | The intermediary: status and three refusing transitions |
 | 50 | 3:10 | Four coordinator methods |
 | 25 | 3:35 | Two pytest tests |
-| 10 | 3:45 | `README.md` answers, commit, submit |
-| 15 | 4:00 | Buffer |
+| 15 | 3:50 | Fill in `docs/DESIGN.md` section 5, commit, submit |
+| 10 | 4:00 | Buffer |
 
 
 **The budget goes in the code.** Each file they write opens with its own box, so
@@ -52,11 +60,11 @@ a fellow knows they are behind without asking:
 
 ```py
 # ============================================================
-#  SECTION 2 of 5  —  about 50 minutes
+#  SECTION 4 of 5  —  about 50 minutes
 #
-#  If you pass 60 minutes here, move to Section 3. Copy
-#  reference/session.py in first so the rest still runs, and
-#  say in your README that you used it.
+#  If you pass 60 minutes here, copy reference/placement.py
+#  in and move on to Section 5. Say in docs/DESIGN.md 5d that
+#  you used it. Nothing after this works without it.
 # ============================================================
 ```
 
@@ -80,17 +88,17 @@ explaining:
 
 | File | State | Why |
 | --- | --- | --- |
-| `docs/SPEC.md` | **Given** | The design, handed over: a text UML diagram, one line per class on what it owns, every relationship with its direction, every rule as a number. Replaces `DESIGN.md`. In a four-hour build the spec is load-bearing — one ambiguity costs a fellow twenty minutes they cannot get back. |
+| `docs/DESIGN.md` | **Given in part** | Sections 1–4 are written for them: the stakeholder's problem in her own words, the feature requests a product developer translated it into, every rule as a number, and the class diagram as expected. **Section 5 is theirs, filled in at the end** — where their code differs from the diagram, one thing they would change about the design they were handed, what is unfinished, and whether they used `reference/`. In a four-hour build this document is load-bearing: one ambiguity in it costs a fellow twenty minutes they cannot get back. |
 | `src/cli.py` | **Given** | The whole menu loop and every `input()` validation. Mod 1 organization, not Mod 2: forty-five minutes that prove nothing about OOP. |
 | `src/seed.py` | **Given** | Starting data. A program with no data looks broken, and "is it me or is it empty" burns the orientation window. |
 | `src/volunteer.py` | **Given** | **The worked example** — a non-public attribute behind a validating `@property` that raises `ValueError`, plus a `__repr__`. |
 | `pytest.ini` | **Given** | `pythonpath = src`. Verified: without it a test importing from `src/` dies at collection with `ModuleNotFoundError`, which is unrecoverable in a timed sitting. |
-| `tests/test_example.py` | **Given** | One passing test using `pytest.raises`. Green on minute one means a later red test is their code, not their setup. |
-| `reference/session.py`<br>`reference/placement.py` | **Given**, for use only if stuck | See **The dependency problem** below. |
+| `tests/test_example.py` | **Given** | Two passing tests against `Volunteer`, using `pytest.raises`. They touch nothing a fellow writes, so they pass at minute 0 and still pass at minute 240 — see **The given tests must never break** below. |
+| `reference/placement.py` | **Given**, for use only if stuck | The one reference file. See **The dependency problem** below. |
 | `src/session.py` | **Theirs** | The superclass and two subclasses. |
 | `src/placement.py` | **Started** | The status values are given as a list at the top; each transition has its name and a description of what it must refuse. |
 | `src/program.py` | **Started** | Two methods written, four left to write. |
-| `tests/test_program.py` | **Started** | Two test functions, named, each with a description of what it must prove. |
+| `tests/test_program.py` | **Started** | Two test functions, named, each with a description of what it must prove, each ending in `pytest.skip(...)` so the suite stays green until they write it. |
 
 **What a "Started" file actually looks like.** Each unwritten method has its name,
 its parameters, a short description of what it must do and what it must refuse,
@@ -118,11 +126,37 @@ lose twenty-five minutes to that typo. They still write their own: the given rul
 is a numeric bound, the one they write is a state check — so copying the syntax
 works and copying the logic does not.
 
-**`README.md`** is four questions, replacing the old README and `REFLECTIONS.md`
-both: how to run it; which class owns the rule that refuses the main action and
-which line performs it; one thing they would change about the design they were
-handed; and **what is not finished**. The last one gives partial credit somewhere
-to live.
+**`README.md`** shrinks to one question: how do I run it. Everything that used
+to be in it, and everything `REFLECTIONS.md` used to ask, now lives in
+`docs/DESIGN.md` section 5 — which is better, because it puts the correction next
+to the diagram it corrects.
+
+### The given tests must never break
+
+Anything we ship green has to stay green for all four hours, or a fellow spends
+twenty minutes debugging our code instead of theirs. Two rules make that true.
+
+**The given tests only touch `Volunteer`**, which is Given and never edited. They
+cannot be affected by anything a fellow writes, adds, or breaks.
+
+**The Started tests end in `pytest.skip()`, not `NotImplementedError`.** A skip
+keeps the suite green and still shows up in the output as work remaining. An
+unwritten test that *fails* would mean `pytest` is red from minute one, which
+destroys the only signal a fellow has that their own code is working. An empty
+test body is worse again — it passes, and tells them nothing.
+
+### If you finish early
+
+Not graded, and nothing below is worth starting unless everything above is done.
+
+1. **Add a menu command.** `src/cli.py` is given and working; add one option to
+   it that calls a method you wrote, and validate its input the way the others do.
+2. **Write a decorator.** Replace the repeated status check at the top of the
+   three transition methods with one decorator that refuses from the wrong status.
+   This is the one place decorators appear in the scoped project, and it is
+   deliberately optional.
+3. **Go further in `docs/DESIGN.md` section 5.** Redraw the diagram as your code
+   actually is, rather than listing the differences from the one you were given.
 
 ## The dependency problem
 
@@ -130,53 +164,48 @@ to live.
 one, and the coordinator is downstream of everything:
 
 ```
-  the subclasses ─┐
-  the @property  ─┼─→  the coordinator's methods  ─→  the tests
-  the intermediary ┘
+  the subclasses ──────┐
+  the @property ───────┼──→  the coordinator's four methods
+  the intermediary ────┘
 ```
 
 A fellow stuck at minute 60 was locked out of three hours. Three fixes.
 
-### 1. A `reference/` folder, for those two sections only
+### 1. One `reference/` file, for the only section that blocks the rest
 
-**What it is.** A folder holding **two finished, working Python files** — one for
-the subclasses, one for the intermediary. Real code that satisfies the spec.
-Nothing imports them and nothing uses them until a fellow chooses to copy one
-into their own file.
+`Placement` is the sole load-bearing section. Counting what each section actually
+blocks among the coordinator's four methods:
 
-`reference/session.py` deliberately **leaves out the `@property` from Section
-3** — it sets the plain attribute and marks the line where the property goes.
-Without that, a fellow taking the Section 2 reference would get Section 3 free,
-and the property is the one thing we decided never to hand over.
-
-**How a fellow uses it.** Past that section's sixty minutes: copy the file's
-contents into their own file, write one line in their `README.md` saying they
-used it, carry on with the next section.
-
-**What it costs them.** That section scores **zero**. Every later section scores
-normally. A fellow who takes one reference at minute 60 and finishes the rest
-scores far better than one who burns three hours on the first — which is the
-correct outcome, because noticing you are stuck and protecting the rest of your
-time is precisely what a take-home measures.
-
-**Why only two files.** A reference exists **only where something downstream
-depends on it.** Nothing else qualifies:
-
-| Section | Reference? | Why |
+| Section | Blocks | Reference? |
 | --- | --- | --- |
-| The subclasses | **yes** | Blocks the polymorphic report entirely |
-| The intermediary | **yes** | Blocks three of the coordinator's four methods |
-| The validating `@property` | **no** | Twenty-five minutes, one method, the module's signature skill. A fellow who cannot write it should not be handed it. |
-| The coordinator | **no** | Nothing downstream |
-| The tests | **no** | Nothing downstream |
+| The subclasses | the session report, and the hours half of `place` | no |
+| The validating `@property` | the "already staffed" refusal inside `place` | no |
+| **The intermediary** | **the missed report, `settle`, and `place` — three of four** | **yes** |
+| The coordinator | nothing | no |
+| The tests | nothing | no |
 
-**Why it will not be abused.** The files are deliberately **minimum viable** —
-bare refusal messages, a plain `__repr__`, nothing more — so taking one unblocks
-you and buys you nothing elegant. They are in git from the first commit, so
-`git diff` shows exactly what a fellow wrote. And each costs that section's
-points, so a system assembled from both scores near nothing. **A working program
-is not the grade** — graders read the `README.md` note and the diff before
-reading any code.
+A fellow who never writes the subclasses still has two working coordinator
+methods. A fellow who never writes `Placement` has almost nothing. So there is
+**one file, `reference/placement.py`**, and no others.
+
+**What it is.** One finished, working Python file. Nothing imports it and nothing
+uses it until a fellow copies its contents into `src/placement.py`.
+
+**How a fellow uses it.** Past that section's sixty minutes: copy it in, note it
+in `docs/DESIGN.md` section 5d, carry on.
+
+**What it costs them.** That section scores **zero**, and every other section
+scores normally. Taking it at minute 60 and finishing the rest beats burning
+three hours on it, which is the correct outcome — noticing you are stuck and
+protecting the rest of your time is what a take-home measures.
+
+**Cutting it to one file fixed a problem.** With a second reference for the
+subclasses, that file also contained the class the Section 3 `@property` sits on,
+so a fellow taking it for the subclasses got the property free. The workaround
+was to leave the property out of the reference and explain the omission, which
+was confusing and fragile. With `Placement` as the only reference, the property
+is on a class that has no reference at all, so there is nothing to omit and
+nothing to explain.
 
 ### 2. The tests requirement names no class
 

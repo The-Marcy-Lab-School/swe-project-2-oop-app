@@ -1,63 +1,146 @@
-# Design
+# The Homework Hub — Design Document
 
-Due at the start of project week.
+**Sections 1 to 4 are written for you.** They are the requirements as a product
+developer wrote them up after talking to the Homework Hub's director: the
+problem in her words, turned into features you can build, with every rule
+written as a number. Read them before you write any code. They are the whole
+specification — if something is not in here, you are not expected to build it.
 
-Fill in all six sections below. Sections 2 to 6 are the five things the brief asks this document to carry, and section 5 is where requirement 6 expects each of your three design strategies named with the class that implements it. Section 1 is the first step of your share-out, written down ahead of time.
+**Section 5 is yours, and you fill it in at the end.** The diagram in section 4
+is what the product developer *expected* the code to look like. Once you have
+built the thing, it will not match in every detail. Section 5 is where you say
+how your code actually turned out and why.
 
-Write it so that another developer could build your system from it without
-asking you a single question.
+---
 
 ## 1. The stakeholder's problem
 
-The stakeholder's problem, in your own words, in two sentences.
+> "We run homework help in two community centers and three school cafeterias.
+> About forty volunteers, a couple hundred kids over a term. The whole thing
+> lives in a group chat and a clipboard, and two things go wrong constantly.
+>
+> First, I'll have two volunteers think they've got the same Wednesday slot, or
+> none of them do, and twelve kids are sitting there with no adult. Second, I've
+> got volunteers who say yes to everything, burn out in three weeks, and then I
+> lose them *and* all their kids at once. I need to stop saying yes on their
+> behalf.
+>
+> I don't need an app. I need something that won't let me double-book a session
+> and won't let me overload a volunteer."
+>
+> — Director, The Homework Hub
 
-[Your two sentences here]
+## 2. The feature requests
 
-## 2. UML class diagram
+Translated from the above. These are the features, in the order they matter.
 
-Draw it by hand and photograph it, or write it as text. Mark every attribute `+`
-public or `-` non-public (one whose name begins with `_`).
+1. **Keep a list of volunteers**, each with a name and the maximum number of
+   hours they are willing to give in a week.
+2. **Keep a list of sessions.** A session happens at a site, on a day, at an
+   hour. There are two kinds, and they are not interchangeable:
+   - a **one-to-one**, which is for one named student
+   - a **small group**, which has a subject and a cap on how many students
+3. **Place a volunteer on a session.** The system must **refuse** this when:
+   - the session already has a volunteer, or
+   - the placement would take the volunteer past their weekly hour limit
+   A refusal tells the user why. It does not place the volunteer, and it does not
+   change anything.
+4. **Record how a placement turned out**: it was held, it was missed, or it was
+   cancelled before the day. A placement that has already been settled one way
+   cannot be settled again a second way.
+5. **Two reports:**
+   - every session, what kind it is, and who is on it
+   - every placement that was missed, and which volunteer it belonged to
 
-[Your diagram, or a link to the image, here]
+## 3. The rules, as numbers
 
-## 3. What each class owns
+| # | Rule |
+| --- | --- |
+| R1 | A one-to-one session commits the volunteer for **1 hour**. |
+| R2 | A small group session commits the volunteer for **2 hours**. |
+| R3 | A session takes **exactly one** volunteer. A second is refused. |
+| R4 | A volunteer's weekly hour limit is set per volunteer. The seeded ones are **4 hours**. |
+| R5 | A weekly hour limit may not be negative. Setting it to a negative number is refused. |
+| R6 | A placement's status is one of **`scheduled`**, **`held`**, **`missed`**, **`cancelled`**. It starts `scheduled`. |
+| R7 | Every status change is allowed **only from `scheduled`**. Anything else is refused. |
 
-One line per class: what data it owns, and what it can do.
+## 4. The class diagram as expected
 
-| Class | Owns | Can do |
+```
+        Volunteer                         Session
+  +-------------------+            +----------------------+
+  | + name            |            | + site               |
+  | - _weekly_limit   |            | + day                |
+  | + hours_committed |            | + start_hour         |
+  +-------------------+            | - _volunteer         |
+  | + weekly_limit    |            +----------------------+
+  |   (property, R5)  |            | + volunteer          |
+  +-------------------+            |   (property, R3)     |
+           ^                       | + hours_for_volunteer|
+           |                       | + description        |
+           |                       +----------------------+
+           |                             ^          ^
+           |                             |          |
+           |                      OneToOne          SmallGroup
+           |                   + student_name       + subject
+           |                                        + capacity
+           |                             |          |
+           |                             |          |
+           |        Placement            |          |
+           |   +--------------------+    |          |
+           +---| + volunteer        |<---+----------+
+               | + session          |
+               | - _status          |
+               +--------------------+
+               | + status (property)|
+               | + mark_held   (R7) |
+               | + mark_missed (R7) |
+               | + cancel      (R7) |
+               +--------------------+
+                         ^
+                         |
+                      Program
+               +--------------------+
+               | + volunteers       |
+               | + sessions         |
+               | + placements       |
+               +--------------------+
+               | + session_report   |
+               | + missed_report    |
+               | + settle           |
+               | + place  (R3, R4)  |
+               +--------------------+
+```
+
+`+` is public, `-` is non-public.
+
+**Why `Placement` exists.** The status belongs to the pairing of a volunteer and
+a session, not to either one of them. The same volunteer has a different status
+on every session they take, and the same session would have a different status
+for a different volunteer. There is nowhere else for it to live.
+
+---
+
+## 5. What you actually built
+
+**Fill this in at the end, in the last fifteen minutes.** It is not a
+reflection, it is a correction: the diagram above is a guess made before the
+code existed, and you are the only person who knows how it really came out.
+
+**5a. Where your code differs from the diagram above.** One line per
+difference. An attribute you added, a method you named differently, a class you
+split or merged, something in the diagram you did not build.
+
+| Diagram says | Your code does | Why |
 | --- | --- | --- |
 |  |  |  |
 
-## 4. Relationships
+**5b. One thing you would change about the design you were handed**, and why.
+You did not choose this design. Now that you have built it, say where it is
+wrong.
 
-One line per relationship: which class knows about which, whether that is
-one-way or bidirectional, and why.
+**5c. What is not finished.** Be specific — a method name and what it does not
+do yet is worth more than "I ran out of time."
 
-[Your relationships here]
-
-## 5. Design strategies and the higher-order function
-
-Name the class that implements each strategy. Then one sentence on your
-higher-order function: which form you chose and what it bought you.
-
-| Strategy | Class | How it meets the count |
-| --- | --- | --- |
-| Coordinator |  |  |
-| Status-Driven Behavior |  |  |
-| Intermediary Object |  |  |
-
-Higher-order function:
-
-[Which form, and what it bought you]
-
-Shared contract for your polymorphic loop — the method names every subtype
-defines:
-
-[The method names here]
-
-## 6. One design decision you struggled with
-
-The options you saw, and how you settled it. A decision about something you
-chose *not* to build counts.
-
-[Your decision here]
+**5d. Did you use anything from `reference/`?** If so, name the file. This costs
+you that section's points and nothing else.
