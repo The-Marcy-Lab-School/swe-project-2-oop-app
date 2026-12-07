@@ -351,6 +351,13 @@ hours, and **the two given tests still pass with a full solution in place**.
 Fellows are marked only against `starter/RUBRIC.md`, which they can read from
 minute one. This section is how to apply it, not a second rubric.
 
+**Grading tests are the instruction team's to write.** There are deliberately
+none here. The two test files in `starter/tests/` are the fellow's — one given
+and green, one for them to write — and anything that checks their work against
+the rubric belongs with the gradebook, not in a repo they clone. A fellow who
+could read the grading suite would have a checklist of exactly what the marker
+looks for, which is a different assessment from this one.
+
 ### Do these three before reading any code
 
 Two minutes per submission, and they tell you where to look.
