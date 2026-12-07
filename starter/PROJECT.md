@@ -120,8 +120,21 @@ Sections 1, 2, 4 and 5 have no reference file.
 3. **`docs/DESIGN.md` section 5**, including the **updated diagram**. Copy the
    one from section 4 and change it to match your code. Leave section 4's copy
    alone, so the two can be read side by side.
-4. **`README.md`**, answered in full. It asks how to run it, whether you used the
-   reference file, and a few questions about how you worked.
+4. **`README.md`**, all five answers filled in. **It is worth 2 points.** The
+   headings are already in the file; replace the italic prompt under each one. A
+   sentence or a few bullets each is plenty.
+
+   | # | Question | What a complete answer looks like |
+   | --- | --- | --- |
+   | 1 | How do I run it? | The exact commands, from a fresh clone, in order |
+   | 2 | What works, and what does not? | Section by section. "Sections 1 and 3 work, Section 4 does the reports but not `place()`" is a full answer. Naming a method that does not work yet earns more than "I ran out of time". |
+   | 3 | Did you use `reference/placement.py`? | Yes or no. If yes, roughly when, and what you had working by then. |
+   | 4 | What order did you build in, and did you change your mind? | Whether you went 1 to 5 as written, and what made you go back or jump ahead if you did |
+   | 5 | What was the hardest part, and how did you work it out? | The bug, the misread rule, or the thing you could not picture — and what you actually did about it. Rereading the design doc, drawing it, printing values, and starting a method over all count. |
+
+   Questions 4 and 5 are the only place anyone sees **how** you worked rather
+   than what you produced, so answer them specifically. "It was hard but I
+   worked it out" earns nothing.
 5. **Delete `RUBRIC.md`** before you submit.
 
 ## If you finish early (OPTIONAL)

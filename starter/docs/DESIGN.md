@@ -59,7 +59,7 @@ Translated from the above. These are the features, in the order they matter.
 | R1 | A one-to-one session commits the volunteer for **1 hour**. |
 | R2 | A small group session commits the volunteer for **2 hours**. |
 | R3 | A session takes **exactly one** volunteer. A second is refused. |
-| R4 | A volunteer's weekly hour limit is set per volunteer. The seeded ones are **4 hours**. |
+| R4 | A volunteer's weekly hour limit is set per volunteer; the seeded ones are **4 hours**. A placement is refused when it would take their committed hours **above** that limit. Reaching the limit exactly is allowed. |
 | R5 | A weekly hour limit may not be negative. Setting it to a negative number is refused. |
 | R6 | A placement's status is one of **`scheduled`**, **`held`**, **`missed`**, **`cancelled`**. It starts `scheduled`. |
 | R7 | Every status change is allowed **only from `scheduled`**. Anything else is refused. |
@@ -67,52 +67,75 @@ Translated from the above. These are the features, in the order they matter.
 ## 4. The class diagram as expected
 
 ```
-        Volunteer                         Session
-  +-------------------+            +----------------------+
-  | + name            |            | + site               |
-  | - _weekly_limit   |            | + day                |
-  | + hours_committed |            | + start_hour         |
-  +-------------------+            | - _volunteer         |
-  | + weekly_limit    |            +----------------------+
-  |   (property, R5)  |            | + volunteer          |
-  +-------------------+            |   (property, R3)     |
-           ^                       | + hours_for_volunteer|
-           |                       | + description        |
-           |                       +----------------------+
-           |                             ^          ^
-           |                             |          |
-           |                      OneToOne          SmallGroup
-           |                   + student_name       + subject
-           |                                        + capacity
-           |                             |          |
-           |                             |          |
-           |        Placement            |          |
-           |   +--------------------+    |          |
-           +---| + volunteer        |<---+----------+
-               | + session          |
-               | - _status          |
-               +--------------------+
-               | + status (property)|
-               | + mark_held   (R7) |
-               | + mark_missed (R7) |
-               | + cancel      (R7) |
-               +--------------------+
-                         ^
-                         |
-                      Program
-               +--------------------+
-               | + volunteers       |
-               | + sessions         |
-               | + placements       |
-               +--------------------+
-               | + session_report   |
-               | + missed_report    |
-               | + settle           |
-               | + place  (R3, R4)  |
-               +--------------------+
+  Volunteer                               Placement
++------------------------------+      +-----------------------------+
+| + name                       |      | + volunteer                 |
+| + hours_committed            |      | + session                   |
+| - _weekly_limit              |      | - _status                   |
++------------------------------+      +-----------------------------+
+| + weekly_limit   (property)  |      | + status      (property)    |
+|     refuses R5               |      | + mark_held         (R7)    |
+| + hours_left()               |      | + mark_missed       (R7)    |
+| + __repr__()                 |      | + cancel            (R7)    |
++------------------------------+      | + __repr__()                |
+                                      +-----------------------------+
+
+  Session                                 Program
++------------------------------+      +-----------------------------+
+| + site                       |      | + volunteers                |
+| + day                        |      | + sessions                  |
+| + start_hour                 |      | + placements                |
+| - _volunteer                 |      +-----------------------------+
++------------------------------+      | + add_volunteer()   given   |
+| + volunteer      (property)  |      | + add_session()     given   |
+|     refuses R3               |      | + session_report()          |
+| + hours_for_volunteer()      |      | + missed_report()           |
+| + description()              |      | + settle()                  |
+| + __repr__()                 |      | + place()        (R3, R4)   |
++------------------------------+      +-----------------------------+
+            ^
+            |  is a
+     +------+------+
+     |             |
++--------------+  +--------------------+
+| OneToOne     |  | SmallGroup         |
++--------------+  +--------------------+
+| + student_name| | + subject          |
+|              |  | + capacity         |
++--------------+  +--------------------+
+| overrides    |  | overrides          |
+|  hours_for_  |  |  hours_for_        |
+|  volunteer() |  |  volunteer()       |
+|  description()| |  description()     |
++--------------+  +--------------------+
 ```
 
-`+` is public, `-` is non-public.
+`+` is public, `-` is non-public. `given` marks a method already written for you.
+
+### Relationships
+
+The only inheritance in this system is `OneToOne` and `SmallGroup` being kinds of
+`Session`. **Everything else is one object holding another**, and every reference
+is **one-way** — nothing points back.
+
+| This class | holds | Direction | Why |
+| --- | --- | --- | --- |
+| `Placement` | a `Volunteer` and a `Session` | one-way | A placement is *about* them. Neither keeps a list of its placements; `Program` can find them by looking. |
+| `Session` | a `Volunteer`, in `_volunteer` | one-way | So a session can answer "am I staffed?" on its own, which is what lets R3 be enforced here rather than somewhere else. |
+| `Program` | lists of all three | one-way | The coordinator owns the collections and the rules. |
+| `OneToOne`, `SmallGroup` | — | **is a** `Session` | Each is a kind of session, not a thing that has one. |
+
+**Nothing is bidirectional, on purpose.** A `Volunteer` could have held a list of
+its placements, and then every placement created or settled would have to update
+two places. Instead `Program` can scan `placements` when it needs them, which is
+slower and has only one copy of the truth.
+
+**Where R3 is enforced, and why it appears twice.** The refusal itself lives in
+`Session`'s `volunteer` property, next to the data it protects, so no code
+anywhere can staff a session twice. `Program.place()` is where that refusal
+becomes a message a user reads. You will write `place()` so that a refused
+placement changes nothing — so it either asks the session whether it is free
+before assigning, or lets the property refuse and handles that.
 
 **Why `Placement` exists.** The status belongs to the pairing of a volunteer and
 a session, not to either one of them. The same volunteer has a different status
