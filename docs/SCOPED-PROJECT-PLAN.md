@@ -57,23 +57,86 @@ interrupting the room:
 
 ```py
 # ============================================================
-#  SECTION 2 of 5  —  budget: 50 minutes  (target: done by 1:05)
+#  SECTION 2 of 5  —  about 50 minutes
 #
 #  Item, Book, PowerTool.
-#  If you are past 1:15, move on to loan.py and come back.
-#  A subclass that stores its attributes and returns a wrong
-#  number scores more than a perfect class that does not exist.
+#
+#  If you pass 60 minutes on this section, stop and move to
+#  Section 3. Copy reference/item.py in first so the rest of
+#  the system still runs, and say in your README that you
+#  used it.
 # ============================================================
 ```
 
-Three things make that work rather than just add pressure. The budget is paired
-with an **elapsed target**, because "50 minutes" means nothing at minute 140. It
-names the **abandon point**, which is the instruction fellows most need and least
-give themselves. And it says **what to do instead**, so moving on reads as
-strategy rather than failure. Triaging a fixed budget across unequal tasks is
-the actual skill a take-home measures, and most candidates fail it by sinking two
-hours into the first interesting problem.
+No clock times, only minutes spent on the section in front of them — "done by
+1:05" is a second sum to do under pressure, and a fellow who started late or
+lost ten minutes to an environment problem reads it as already having failed.
+Minutes-on-this-section needs no arithmetic and no reference to the room's clock.
 
+The comment does three things. It gives a budget. It names an **abandon point**,
+which is the instruction fellows most need and least give themselves. And it says
+**exactly what to do instead**, so moving on reads as strategy rather than
+failure. Triaging a fixed budget across unequal tasks is the real skill a
+take-home measures, and most candidates fail it by sinking two hours into the
+first interesting problem.
+
+### The dependency problem, and the way out
+
+"Move on" is useless advice if the next section cannot be built without this one.
+That is the case here, and it is the most serious risk in the whole design:
+
+```
+  Item + subclasses ─┐
+  the @property     ─┼─→  Library's four methods  ─→  the tests
+  Loan              ─┘
+```
+
+`Library` is downstream of everything. A fellow stuck on `Item` at minute 60 is
+locked out of three hours of work, and the result measures how long they were
+stuck rather than what they know. Three fixes, applied together.
+
+**1. A reference implementation of every section, shipped in `reference/`.**
+
+Each stub header names its own reference file. The rule is in the comment: past
+the abandon point, copy the reference in, write one line in the README saying you
+used it, and keep going.
+
+Grading: **a section built from the reference scores zero for that section, and
+every section downstream of it stays fully available.** A fellow who takes one
+reference at minute 60 and finishes four more sections scores far better than one
+who burns three hours on the first — which is the correct outcome, because
+noticing you are stuck and protecting the rest of your time is precisely what the
+exercise is meant to measure.
+
+The obvious objection: someone copies all five references in the first ten
+minutes and submits a working system having written nothing. Two things handle
+it. The references are in git from the first commit, so `git diff` shows exactly
+what they wrote. And every section taken from a reference scores zero, so a
+complete system assembled from all five scores near nothing. **A working program
+is not the grade.** Graders should read the README note and the diff before
+reading any code.
+
+**2. Make the tests section depend on nothing.**
+
+Not "write two tests for `Library`" but **"write two tests against any part of
+the system you have built"** — one proving a setter raises, one proving a refused
+action changed nothing. A fellow who only finished `Item` can still earn that
+requirement in full. This costs us nothing and removes an entire cascade.
+
+**3. Order `Library`'s four methods by dependency, independent first.**
+
+So that partial credit is reachable even when something upstream is missing:
+
+| Order | Method | Needs |
+| --- | --- | --- |
+| 1 | the shelf report | only the `Item` subclasses |
+| 2 | the overdue report | only `Loan` |
+| 3 | return an item | `Loan` |
+| 4 | checkout, with both refusals | the `@property`, `Loan`, **and** `Member` |
+
+Checkout goes last because it is the convergence point. A fellow who never gets
+there has still shown three working methods, where the old ordering would have
+left them with nothing in the file.
 ---
 
 ## What we give them
@@ -91,6 +154,7 @@ they do.** Anything else is time stolen from the thing being measured.
 | `src/member.py` | **Complete, including a validating `@property` setter that raises `ValueError`.** The worked example. |
 | `pytest.ini` | `pythonpath = src`. Verified: without it a test importing from `src/` dies at collection with `ModuleNotFoundError`. That failure in a timed sitting is unrecoverable. |
 | `tests/test_example.py` | One passing test using `pytest.raises`. Green on minute one means a later red test is their code, not their setup. |
+| `reference/` | A working implementation of each section, for use at that section's abandon point. See **The dependency problem** above. |
 
 ### Stubbed: signature, docstring, `raise NotImplementedError`
 
@@ -231,30 +295,287 @@ you were handed, name one decision in it you disagree with and what you would
 have done instead, then demonstrate one refusal and say which class enforces
 it.**
 
-### The conceptual question bank is deliberately not in this repo
+### The conceptual question bank is at the bottom of this file
 
-Five categories, three questions each, drawn one per category. The full bank with
-grading notes is held outside this repository and should move to Notion rather
-than here.
+It is there so the two of us can brainstorm against it in one place. **It must
+come out before anything here merges to `main`**, along with these internal
+notes.
 
-**This repository is public.** A branch on it is world-readable and appears in the
-public events feed, so anything committed here is visible to fellows whether or
-not the branch is ever merged — and a fellow who knows the five category names in
-advance knows most of the shape of each answer. The bank needs a private home.
+Worth knowing while it sits on this branch: **this repository is public.** A
+branch on it is world-readable and shows up in the public events feed, so the
+questions are visible to a fellow who goes looking, whether or not the branch is
+ever merged. A fellow who knows the five category names in advance knows most of
+the shape of each answer. If we want more than a few days of brainstorming time,
+the bank should move to a private Notion page and come out of here.
 
-Open questions for the two of us:
+---
+
+## Mod 2 Yoodli Conceptual Questions
+
+Five categories, three questions each. A fellow draws **one question at random
+from each category**, so coverage is guaranteed and the specific question is not.
+This sits **outside the four hours** — the build budget has no room for it, and a
+fellow answering concept questions with code half-written answers badly for
+reasons unrelated to what they know.
+
+**No code is shown to the fellow, and none is needed to answer.** Every question
+is posed in words and answerable in words. A fellow who *offers* an example to
+illustrate a point should be credited for it — an example is evidence they are
+reasoning about something concrete rather than reciting — but no question
+requires one.
+
+### The scoring rule
+
+Every question is scored on **whether the fellow names a cost of the option they
+chose**, not on whether they pick the answer we would pick.
+
+That one rule is what keeps this from being a definitions quiz. "Use composition"
+is a recital. "Use composition, and the cost is that reaching through two objects
+gives me a chain that breaks if either end is empty" is understanding.
+
+| Score | What it looks like |
+| --- | --- |
+| **Full** | Takes a position, names what it buys, and names what it costs — the cost of the option they *chose*, not just the one they rejected. |
+| **Half** | Correct position, defended one-sided. A benefit with no cost. Or names the tradeoff but will not take a side. |
+| **Zero** | Defines the terms correctly and stops. "Inheritance is an is-a relationship and composition is a has-a relationship" is a zero. |
+
+The **Strong answer contains** notes exist so that several graders score the same
+way. They are discriminators to listen for, not model answers to read aloud.
+
+### Category 1 — When does an object earn its place?
+*From 2.1 (dictionary versus class, an object's interface), 2.2 (composition), 2.7 (responsibilities)*
+
+**1.1** You have a list of dictionaries, each with `title`, `due_date`, and
+`borrower`. Someone proposes replacing it with a list of `Loan` objects holding
+those same three fields and nothing else. Has anything been gained yet? What
+later change makes the class start paying for itself?
+
+> **Strong answer contains:** nothing has been gained yet — same data, more
+> ceremony. The class starts paying the moment a *rule* attaches to the data: a
+> due date that cannot be in the past, a status that controls what is allowed, a
+> fee that is computed rather than stored. Behavior, not data, is what justifies
+> a class. Credit for noticing that `loan["titel"]` fails silently where
+> `loan.titel` raises, and for `__repr__`.
+
+**1.2** `Member` holds `name`, `email`, `address`, `phone`, `join_date`,
+`borrow_limit`, `items_held`, and `fees_owed`, with methods to check out an
+item, return one, pay a fee, and email a receipt. What is wrong with it, what
+classes would you propose instead, and what does splitting it cost you?
+
+> **Strong answer contains:** too many responsibilities — it is a member, a
+> contact record, and a mail service at once. A proposed split: contact details
+> as a value object, the receipt as something that is not a member's job at all.
+> **The cost must be named:** more objects to hold in your head,
+> `member.contact.email` instead of `member.email`, and more files to open to
+> answer one question. A fellow who splits it without naming a cost gets half.
+
+**1.3** A system has `Loan`, which holds a status and methods that move it
+between states, and `LoanReceipt`, which is created once and never changes.
+Which is the value object, and how does that change the way you would test each
+one?
+
+> **Strong answer contains:** `LoanReceipt` is the value object — defined
+> entirely by the data it holds, two with equal fields are interchangeable.
+> `Loan` has identity and a lifecycle. Testing differs accordingly: the value
+> object's tests are about construction and equality; `Loan`'s tests are about
+> transitions and about what it refuses. Credit for noting that a value object
+> is a good `@dataclass` candidate and a stateful one usually is not.
+
+---
+
+### Category 2 — Encapsulation: protection is not prevention
+*From 2.3. Includes the guard-versus-edge-case question.*
+
+**2.1** A borrowing limit is stored in a non-public attribute, behind a
+property whose setter validates every assignment. A teammate ignores the
+property and assigns a negative number straight to the underscore attribute, and
+it works. Did encapsulation fail? What did the underscore and the property
+actually buy you?
+
+> **Strong answer contains:** no, nothing failed — Python never prevented it.
+> The underscore is a message to another programmer, not a lock, and this is the
+> difference between a convention and an enforcement. What was bought: the rule
+> lives in exactly one place, so every *intended* path validates; and the
+> teammate's line is now visibly a violation that a reviewer can point at. A
+> fellow who says "encapsulation failed" or "you should use `__` double
+> underscore to really hide it" has missed the point — name mangling is also not
+> a lock.
+
+**2.2** A class has two properties. The first returns a stored title, exactly as
+it was stored, and its setter stores whatever it is given. The second has no
+setter at all, and reports whether the item is currently on loan by checking
+whether it holds a loan. Which one is pulling its weight, and what would you do
+with the other?
+
+> **Strong answer contains:** `is_available` earns it — it computes something
+> from state and is correctly read-only. `title` is a pass-through: three lines
+> that do what a plain public attribute does, with no rule to enforce. Make it a
+> public attribute, or give it a rule if one genuinely exists. Credit for the
+> general principle: **a property with no rule in it is ceremony**, and a
+> codebase full of them trains you to stop reading them.
+
+**2.3** A member's borrowing limit is 3. For each of these, say whether it is a
+guard case, an edge case, or neither, and where it belongs in the code:
+> (a) the member is already holding 3 items
+> (b) the member's limit was set to 0
+> (c) `checkout()` was called with `None` instead of an item
+
+> **Strong answer contains:**
+> (a) **guard** — a business rule, checked before acting, belongs in the
+> coordinator's `checkout` as a refusal with a message a user can read.
+> (b) **edge case** — 0 is legal data at a boundary. Nothing to guard; it must
+> simply behave correctly, which means every checkout is refused. This belongs
+> in a test, not in a branch.
+> (c) **neither** — that is a programming error, and it should raise loudly
+> rather than be politely refused.
+> The distinction to listen for: **a guard refuses a valid request that breaks a
+> rule; an edge case is legal input at a boundary that must still behave; a bad
+> type is a bug.** Handling all three the same way is the mistake — wrapping (c)
+> in a friendly message hides a bug from the person who needs to see it.
+
+---
+
+### Category 3 — Inheritance or composition
+*From 2.4*
+
+**3.1** `PowerTool` and `HandTool` are identical except that `PowerTool`'s late
+fee is 5 a day and `HandTool`'s is 1. Should they be two subclasses? What would
+have to become true for subclassing to be the right answer?
+
+> **Strong answer contains:** no — a difference in a *value* is an attribute,
+> not a type. One `Tool` class taking `late_fee_per_day` as a constructor
+> argument. Subclassing earns its place when **behavior** differs: a different
+> due-date calculation, a different overdue rule, a method one kind has and the
+> other does not. Credit for naming the specific smell — two classes whose
+> method bodies are identical.
+
+**3.2** A loan needs a member and an item. One developer makes `Loan` a
+subclass of `Member`. Another makes `Loan` a plain class that stores a member as
+one of its attributes. Say what goes wrong with the first in concrete terms —
+name something it lets you write that should be impossible.
+
+> **Strong answer contains:** a loan is not a member. Inheriting gives `Loan` a
+> `name` and a `borrow_limit`, so `loan.name` and `loan.checkout(...)` become
+> callable nonsense. Worse, `isinstance(loan, Member)` is now `True`, so any
+> loop over members will silently accept loans and corrupt a report rather than
+> crash. Composition is the "has a". A fellow who only says "a loan is not a
+> member, it has a member" without naming a concrete harm gets half — the
+> question asks for the harm.
+
+**3.3** One subclass overrides `due_in_days()` and calls `super().due_in_days()`
+inside it. Another overrides it and does not. Describe a situation where each is
+the right choice.
+
+> **Strong answer contains:** call `super()` when you are **extending** — the
+> parent computes a base loan period and the subclass adjusts it, so the base
+> rule stays in one place and a change to it reaches every subclass. Skip
+> `super()` when the subclass's rule is genuinely unrelated and the parent's
+> work would be wasted or wrong. The tradeoff to listen for: **calling `super()`
+> couples you to the parent's logic** — change the parent and every subclass
+> moves, which is sometimes exactly what you want and sometimes a surprise.
+
+---
+
+### Category 4 — Polymorphism and contracts
+*From 2.5, and the case study objective on tracing a rule*
+
+**4.1** A report function decides what to print by checking each item's type,
+with one branch per kind of item — a book branch, a power tool branch, and so
+on. It works, and it passes every test. Make the case for changing it anyway,
+and name the specific moment it costs someone.
+
+> **Strong answer contains:** it is correct today and wrong the moment a third
+> kind of item is added. The cost lands on whoever adds `Instrument`: they must
+> find every `isinstance` chain in the codebase, and the one they miss either
+> crashes or silently falls through to an `else`. Polymorphism moves the
+> decision into the class, so a new kind of item means one new file and no edits
+> elsewhere. Credit for naming the benefit as **the caller not needing to know
+> the type**, and for noticing that "it passes every test" is not a defense when
+> the tests only cover the types that exist.
+
+**4.2** Every item must answer `due_in_days()` and `late_fee_per_day()`. You
+could enforce that with an abstract base class, or leave it as a duck-typed
+contract written in a docstring. Name the case where each one fails you.
+
+> **Strong answer contains:** duck typing fails **late and far away** — a class
+> that forgot `due_in_days()` raises `AttributeError` in the middle of a report,
+> and the traceback points at the report rather than at the class with the
+> missing method. The ABC fails you when you want to accept an object you did
+> not write, or one from elsewhere, that satisfies the contract perfectly
+> without inheriting from your base — the ABC refuses it even though it would
+> have worked. The tradeoff: **early loud failure plus rigidity, against late
+> failure plus flexibility.**
+
+**4.3** A list holds two `Book`s, a `PowerTool`, and one `Member` that got in by
+mistake. A report loop calls `.due_in_days()` on every element. What happens, at
+what moment, and what does that tell you about what polymorphism does and does
+not protect you from?
+
+> **Strong answer contains:** `AttributeError`, at the `Member`, **part way
+> through** — after some rows have already printed, which is the detail that
+> matters. Polymorphism gives you dispatch, not type safety: it assumes
+> everything in the collection honors the contract and nothing checked.
+> Protection has to come from whoever fills the list — the coordinator — or from
+> an abstract base class. Credit for noticing the report is now half-written,
+> which is worse than failing cleanly at the start.
+
+---
+
+### Category 5 — System design tradeoffs
+*From 2.7 (references and responsibilities) and 2.8 (coordinator, intermediary, creator responsibility)*
+
+**5.1** `Library` holds every member, every item, and every loan, and enforces
+every rule. The alternative: no coordinator at all — `member.checkout(item)`,
+with each member holding their own loans. What does each make easy, and what
+does each make hard?
+
+> **Strong answer contains:** the coordinator makes cross-entity questions easy
+> — "what is overdue across the whole system", "is this item already out" — and
+> keeps every rule in one place you can audit. Its cost: it grows into a class
+> that does everything, and every new feature touches it. Direct relationships
+> keep behavior next to the data and the objects stay small; the cost is that a
+> rule involving two entities has no obvious home, "is this item on loan"
+> requires scanning every member, and the same rule gets duplicated in two
+> places and then diverges. **They must name a cost of the option they chose.**
+
+**5.2** A loan's due date lives on `Loan`. Why does it not live on `Item`, and
+why not on `Member`? Then: a member's total outstanding fees — whose data is
+that?
+
+> **Strong answer contains:** the due date belongs to the *pairing*, not to
+> either side — the same item lent to someone else has a different due date, and
+> a member with three loans has three. That is the whole reason the intermediary
+> class exists. Total fees is **derived**: it belongs to nobody as stored data
+> and should be computed from that member's loans on demand, because storing it
+> creates a second copy of the truth that must be kept in step and will
+> eventually disagree. Credit for naming that duplication risk explicitly.
+
+**5.3** `Loan` holds a reference to its `Member`. Should `Member` also hold a
+list of its `Loan`s? Name the question each direction makes easy, and name what
+you now have to keep in step.
+
+> **Strong answer contains:** one-way (loan to member) cheaply answers "who has
+> this item?"; to answer "what is Ada holding?" you scan every loan.
+> Bidirectional answers both instantly, and the cost is that **every checkout
+> and every return now has to update two places** — and any path that forgets
+> one leaves the system lying to you, with no error raised. Credit for saying
+> where the update belongs: one method on the coordinator, so there is a single
+> path that cannot be half-done.
+
+---
+
+### Open questions for the two of us
 
 - **Written or spoken?** Spoken through Yoodli gives one artifact per fellow and
   no scheduling problem. Written is easier to compare side by side if the goal is
   ranking a cohort rather than assessing each fellow individually.
-- **Where it sits in the day.** Not inside the four hours. The build budget has
-  no room for fifteen to twenty minutes of questions, and a fellow answering them
-  with code half-written answers badly for reasons unrelated to what they know.
 - **Weighting.** Suggested: two points per question, ten total, scored as a
   separate line from the build. It tells us something the build cannot — whether
   a fellow who did not finish still understands the system they were building.
-- **The scoring rule is the part worth arguing about.** Every question is scored
-  on whether the fellow **names a cost of the option they chose**, not on whether
-  they pick the answer we would pick. A correct definition with no tradeoff in it
-  scores zero by design. No code is shown to fellows; they may offer an example
-  if it helps them make a point.
+- **Do fellows see the category names in advance?** I would say no. "Inheritance
+  or composition" gives away most of the thinking: a fellow who knows the
+  category knows to pick one and contrast them.
+- **Is the zero-for-a-definition rule too harsh?** It is the part most worth
+  arguing about. It is deliberate, but it means a nervous fellow who knows the
+  material and recites it under pressure scores the same as one who does not know
+  it.
