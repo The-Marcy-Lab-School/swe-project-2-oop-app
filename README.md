@@ -214,12 +214,13 @@ uses it until a fellow copies its contents into `src/placement.py`.
 `README.md` rather than `DESIGN.md` so it sits next to "how do I run it" and is
 the first thing a grader reads.
 
-**And we can see it without being told.** `scripts/check_reference_use.py`
-compares a submission against the reference with comments and docstrings
-stripped, so deleting the header or renaming a variable does not hide a copy.
-Tested: 100% on a verbatim copy, 93.8% on one with renamed variables and
-methods, 38.4% on independent work of the same behavior. The declaration is a
-courtesy; the script is the record, and it lives in the instructor rubric.
+**And we can see it without being told.** `check_reference_use.py`, kept with
+the gradebook rather than in this repo, compares a submission against the
+reference with comments and docstrings stripped, so deleting the header or
+renaming a variable does not hide a copy. Tested: 100% on a verbatim copy, 93.8%
+on one with renamed variables and methods, 38.4% on independent work of the same
+behavior. The declaration is a courtesy; the script is the record. See
+**Grading**.
 
 **What it costs them.** That section scores **zero**, and every other section
 scores normally. Taking it at minute 60 and finishing the rest beats burning
@@ -330,7 +331,6 @@ being committed: `pytest` gives **2 passed, 2 skipped** on a fresh clone, and
 | `starter/src/` | `volunteer.py`, `cli.py`, `seed.py` given · `session.py` theirs · `placement.py`, `program.py` started |
 | `starter/tests/` | `test_example.py` given and green · `test_program.py` two skips |
 | `starter/reference/placement.py` | The one reference file. |
-| `scripts/check_reference_use.py` | The reference checker. |
 
 **The 32 points.** Section 1 (the subclasses) 7 · Section 2 (the property) 5 ·
 Section 3 (the intermediary) 6 · Section 4 (the coordinator) 7 · Section 5
@@ -440,6 +440,6 @@ figured it out" is not.
   everything a fellow sees.
 - Whether the reference folder is announced at the sixty-minute mark, written
   into the brief from the start, or handed out on request. The brief currently
-  takes the second option. `scripts/check_reference_use.py` makes the record
-  independent of what a fellow declares, so this is a question about how to
-  tell them rather than about how we find out.
+  takes the second option. The reference checker makes the record independent
+  of what a fellow declares, so this is a question about how to tell them rather
+  than about how we find out.
