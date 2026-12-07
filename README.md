@@ -471,9 +471,10 @@ with the other?
 
 **2.3** A member's borrowing limit is 3. For each of these, say whether it is a
 guard case, an edge case, or neither, and where it belongs in the code:
-> (a) the member is already holding 3 items
-> (b) the member's limit was set to 0
-> (c) `checkout()` was called with `None` instead of an item
+
+- (a) the member is already holding 3 items
+- (b) the member's limit was set to 0
+- (c) `checkout()` was called with `None` instead of an item
 
 > **Strong answer contains:**
 > (a) **guard** — a business rule, checked before acting, belongs in the
