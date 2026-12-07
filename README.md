@@ -25,18 +25,25 @@ over the rest."
 Three of these came out of the dependency problem below, and they are the load-
 bearing ones. **All three are agreed.**
 
-### ✅ 1. `reference/` — a working implementation of every section
+### ✅ 1. `reference/` — but only for the two load-bearing sections
 
-Shipped in the starter from the first commit. At a section's abandon point a
-fellow copies the matching reference in, writes one line in the `README.md`
-saying they used it, and keeps going.
+**Two files, not five.** A reference exists only where something downstream
+depends on it: the entity subclasses and the intermediary. The validating
+`@property`, the coordinator and the tests get none — the property because it is
+the module's signature skill and only 25 minutes, the other two because nothing
+is downstream of them.
+
+At a section's abandon point a fellow copies the matching reference in, writes
+one line in the `README.md` saying they used it, and keeps going. The references
+are deliberately minimum-viable, so taking one unblocks you and buys you nothing
+elegant.
 
 **A section built from the reference scores zero for that section, and every
 section downstream of it stays fully available.** A fellow who takes one
-reference at minute 60 and finishes four more sections scores far better than one
-who burns three hours on the first — which is the correct outcome, because
-noticing you are stuck and protecting the rest of your time is precisely what a
-take-home measures.
+reference at minute 60 and finishes the rest scores far better than one who burns
+three hours on the first — which is the correct outcome, because noticing you are
+stuck and protecting the rest of your time is precisely what a take-home
+measures.
 
 ### ✅ 2. The tests requirement names no class
 
@@ -65,7 +72,11 @@ have left them with an empty file.
 
 - The worked `@property` in `member.py` — **agreed, shipping it.**
 - One path only (The Library of Things) — **agreed.**
+- **The domain.** The Library of Things is out; see **The domain — decision
+  needed** below for the recommendation and one alternative.
 - Whether the question bank stays in this repo or moves to private Notion.
+- The Mod 2 Yoodli follow-up that assumes the project has a higher-order
+  function.
 - The four questions at the very bottom of this file.
 
 ---
@@ -150,26 +161,44 @@ That is the case here, and it is the most serious risk in the whole design:
 locked out of three hours of work, and the result measures how long they were
 stuck rather than what they know. Three fixes, applied together.
 
-**1. A reference implementation of every section, shipped in `reference/`.**
+**1. A reference implementation for the two load-bearing sections only.**
 
-Each stub header names its own reference file. The rule is in the comment: past
-the abandon point, copy the reference in, write one line in the README saying you
-used it, and keep going.
+Not one per section. **A reference exists only where something downstream depends
+on it**, which is a shorter list than it first looks:
+
+| Section | Reference? | Why |
+| --- | --- | --- |
+| The entity superclass and its two subclasses | **yes** | Blocks the polymorphic report entirely |
+| The intermediary with its status transitions | **yes** | Blocks three of the coordinator's four methods |
+| The validating `@property` | **no** | 25 minutes, one method, and the single most-assessed skill in the module. A fellow who cannot write it should not be handed it. |
+| The coordinator's four methods | **no** | Nothing is downstream of it |
+| The two tests | **no** | Nothing is downstream of it, and it now depends on nothing |
+
+So: **two reference files, both for sections where the task is "write a whole
+class from nothing."** Those are the expensive sections and the ones that lock
+everything else. The property, the coordinator and the tests have no reference at
+all, which keeps the module's signature skill and its largest block of judgment
+work entirely the fellow's own.
+
+Each stub header names its reference file if it has one. The rule is in the
+comment: past the abandon point, copy it in, write one line in the `README.md`
+saying you used it, and keep going.
+
+**Two things keep it from becoming a shortcut.**
 
 Grading: **a section built from the reference scores zero for that section, and
 every section downstream of it stays fully available.** A fellow who takes one
-reference at minute 60 and finishes four more sections scores far better than one
-who burns three hours on the first — which is the correct outcome, because
-noticing you are stuck and protecting the rest of your time is precisely what the
-exercise is meant to measure.
+reference at minute 60 and finishes the rest scores far better than one who burns
+three hours on the first — which is the correct outcome, because noticing you are
+stuck and protecting the rest of your time is precisely what the exercise is
+meant to measure. The references are in git from the first commit, so `git diff`
+shows exactly what a fellow wrote. **A working program is not the grade** —
+graders read the README note and the diff before reading any code.
 
-The obvious objection: someone copies all five references in the first ten
-minutes and submits a working system having written nothing. Two things handle
-it. The references are in git from the first commit, so `git diff` shows exactly
-what they wrote. And every section taken from a reference scores zero, so a
-complete system assembled from all five scores near nothing. **A working program
-is not the grade.** Graders should read the README note and the diff before
-reading any code.
+And the reference files are deliberately **minimum viable**: they satisfy the
+spec and do nothing more. Bare refusal messages, a plain `__repr__`, no niceties.
+Taking one gets a fellow unblocked and gets them nothing elegant, so there is no
+reason to reach for it except being genuinely stuck.
 
 **2. Make the tests section depend on nothing.**
 
@@ -209,7 +238,7 @@ they do.** Anything else is time stolen from the thing being measured.
 | `src/member.py` | **Complete, including a validating `@property` setter that raises `ValueError`.** The worked example. |
 | `pytest.ini` | `pythonpath = src`. Verified: without it a test importing from `src/` dies at collection with `ModuleNotFoundError`. That failure in a timed sitting is unrecoverable. |
 | `tests/test_example.py` | One passing test using `pytest.raises`. Green on minute one means a later red test is their code, not their setup. |
-| `reference/` | A working implementation of each section, for use at that section's abandon point. See **The dependency problem** above. |
+| `reference/` | Minimum-viable implementations of the **two** load-bearing sections only. See **The dependency problem** above. |
 
 ### Stubbed: signature, docstring, `raise NotImplementedError`
 
@@ -281,6 +310,89 @@ neighbor's screen is easier than with two paths. That is a proctoring problem
 rather than a design problem. If it turns out to be a real concern, the cheap fix
 is reordering the seed data per fellow so identical output is visible — not a
 second path.
+
+---
+
+## The domain — decision needed
+
+The scoped project should not reuse The Library of Things. It is the least
+interesting of the Mod 2 domains and it is structurally a lending system, which
+several other Mod 2 artifacts already are.
+
+### What Mod 2 already uses
+
+| Artifact | Domain |
+| --- | --- |
+| Case study | **A venue and its events** — the venue runs through every lesson, and its `Venue` class issues reservation numbers |
+| Assignments | **Boro Bikes**, a bike share |
+| Mod 2 Yoodli, exhibit A | A gym's memberships |
+| Mod 2 Yoodli, exhibit B | A rec center's court bookings |
+| Mod 2 Yoodli, exhibit C | A food order with a status decorator |
+| Project path A | Borough Food Rescue, community fridges |
+| Project path B | The Library of Things |
+
+**The case study is the venue, not the library** — so there is no clash there,
+but the library is still one of two project paths, and between the gym, the
+courts and the bike share, "sign a thing out and bring it back" is well covered.
+
+### Recommended: an after-school tutoring program
+
+**The Homework Hub.** A volunteer tutoring program running out of two community
+centers and three school cafeterias. It matches volunteer tutors to students who
+have asked for help, and right now it runs on a group chat and a clipboard. Two
+things keep going wrong: a tutor gets double-booked and twelve kids sit with no
+adult, and a tutor who said yes to everything burns out in three weeks and drops
+every student at once.
+
+It maps onto the existing design without changing a single requirement:
+
+| Role in the build | The Homework Hub | Was |
+| --- | --- | --- |
+| Provided worked example | `Tutor`, with a weekly-hours limit behind a validating property | `Member` |
+| Superclass and two subclasses | `Session`, with `OneToOne` and `SmallGroup` | `Item`, `Book`, `PowerTool` |
+| What the subclasses answer differently | How many students it seats, and how long it runs | Due date and late fee |
+| The intermediary with a status | `Placement` — a tutor, a session, and a status: `scheduled`, `held`, `missed` | `Loan` |
+| The coordinator | `Program` — owns the tutors, the sessions and the placements, and enforces both rules | `Library` |
+| Refusal 1 | The session is already staffed | The item is already on loan |
+| Refusal 2 | The tutor is at their weekly-hours limit | The member is at their borrowing limit |
+
+**Why this one.** It is not a lending system and not an events system, so it
+collides with nothing above. It is education work, which is worth more on these
+fellows' résumés than inventory. And the refusals carry real weight, which is
+what makes the guard-versus-edge-case question land: refusing a tutor's
+twelfth hour is not bureaucracy, it is stopping one burned-out volunteer from
+dropping twelve kids at once. A fellow can feel why the rule exists, and that is
+exactly the reasoning the conceptual questions ask for.
+
+**The cost:** "a tutor has a maximum number of hours" is slightly less visible
+than "an item is either on the shelf or it is not," so the spec has to state the
+hours rule as a number and say plainly how it is counted.
+
+### Alternative: a warming center
+
+**Sites with beds, and a stay that moves through statuses.** Two kinds of space —
+a family room and an individual bed — differing in how many people they hold and
+when they have to be vacated. A `Stay` moves through `reserved`, `checked_in`,
+`checked_out`, `no_show`. Refusals: the site is full, and the guest already has
+an open stay somewhere else.
+
+Higher emotional stakes than tutoring and genuinely not a lending system. Two
+reasons I did not lead with it: a bed inside a room inside a site is one more
+layer of modeling than four hours allows, and "reserved" puts it next door to the
+venue case study.
+
+### Also worth deciding
+
+Dropping the higher-order function requirement leaves the **Mod 2 Yoodli
+assessment** out of step with the scoped project. Its exhibit C is a status
+decorator, and "Higher-Order Functions and Decorators" is a scored sub-skill,
+with a Part A follow-up that asks "tell me about the higher-order function in
+your project."
+
+That is defensible as it stands, because decorators are still taught in 2.6 and
+assessed in assignment 2-3 — Yoodli is not only asking about the project. But the
+Part A follow-up needs its **"If not"** version to become the default wording,
+since no fellow's scoped project will have one.
 
 ---
 
