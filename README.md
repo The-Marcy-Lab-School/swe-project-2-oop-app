@@ -5,10 +5,14 @@ Working document. Not fellow-facing. The five-day project on `main` is unchanged
 **Why.** Four hours in person, written alone, tells us what a fellow can do
 without help, and rehearses the shape of a take-home interview.
 
-**What is on this branch.** `README.md` is this plan. **`starter/` is the entire
-four-hour project** — everything a fellow receives, including their own
-`PROJECT.md`, `README.md`, `RUBRIC.md` and `docs/DESIGN.md`. `scripts/` holds the
-reference checker, which fellows do not get.
+**What is on this branch.** `README.md` is this plan, and **`starter/` is the
+entire four-hour project** — everything a fellow receives, including their own
+`PROJECT.md`, `README.md`, `RUBRIC.md` and `docs/DESIGN.md`. Those two things are
+all that is here.
+
+**Nothing instructor-only lives in this repo.** It is public and fellows clone
+it, so the reference checker is kept with the gradebook instead — see
+**Grading** below.
 
 The five-day project's files are deliberately **not** here. They were inherited
 from `main` when the branch was cut, which made the branch look unchanged when
@@ -366,8 +370,13 @@ Section 5's point for it.
 **2. Check the reference.**
 
 ```
-python scripts/check_reference_use.py <their repo>
+python check_reference_use.py <their repo>
 ```
+
+`check_reference_use.py` is **kept with the gradebook, not in this repo.** Two
+reasons: fellows clone this repo, and a fellow who can read the checker can see
+that editing past roughly 80% similarity stops it flagging — publishing it turns
+a check into a target. It also simply is not their tool.
 
 It compares `src/placement.py` against `reference/placement.py` with comments and
 docstrings stripped, so deleting the header or renaming a variable does not hide
@@ -427,8 +436,8 @@ figured it out" is not.
 ## Still open
 
 - This whole document, including **Grading**, comes out of `README.md` before
-  any merge to `main`. `scripts/check_reference_use.py` is the only other thing
-  fellows do not receive; `starter/` is their whole world.
+  any merge to `main`. After that, `starter/` is everything in the repo and
+  everything a fellow sees.
 - Whether the reference folder is announced at the sixty-minute mark, written
   into the brief from the start, or handed out on request. The brief currently
   takes the second option. `scripts/check_reference_use.py` makes the record
