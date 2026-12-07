@@ -58,7 +58,7 @@ placement `cancelled` records that it was called off; it does **not** unstaff th
 session or reduce `hours_committed`, and you are not asked to make it do either.
 
 Build what is above and nothing more. If you think that is the wrong call, say so
-in section 5d — that is what 5d is for.
+in section 5b — that is what the second half of 5b is for.
 
 ## 3. The rules, as numbers
 
@@ -154,10 +154,10 @@ for a different volunteer. There is nowhere else for it to live.
 
 ## 5. What you actually built (FILL IN)
 
-**Fifteen minutes, at the end.** This is not a reflection. Sections 1 to 4 were
-written before any code existed, by someone who had talked to the director but
-had not built anything. You are the only person who knows how those
-requirements actually turned into classes, and this is where you say so.
+**Fifteen minutes, at the end.** Two parts, and nothing here repeats what
+`README.md` asks you. Sections 1 to 4 were written before any code existed, by
+someone who had talked to the director but had not built anything. You are the
+only person who knows how those requirements turned into classes.
 
 ### 5a. The updated diagram (FILL IN)
 
@@ -173,7 +173,7 @@ say so and move on; an honest "no changes" beats an invented one.
 (your diagram here)
 ```
 
-### 5b. Why each change (FILL IN)
+### 5b. Why it changed, and what you would change (FILL IN)
 
 One line per change you made above. If nothing changed, write one line saying
 the diagram survived contact with the code.
@@ -182,17 +182,8 @@ the diagram survived contact with the code.
 | --- | --- |
 |  |  |
 
-### 5c. Which feature request was hardest to turn into classes (FILL IN)
-
-Point at one of the five in section 2 and say what was not obvious about it:
-what the requirement did not tell you, and what you decided instead.
-
-### 5d. One thing you would change about the design you were handed (FILL IN)
-
-You did not choose this design. Now that you have built it, say where it is
-wrong.
-
-### 5e. What is not finished (FILL IN)
-
-Be specific. A method name and what it does not do yet is worth more than "I ran
-out of time".
+Then, in a few sentences: **one thing about this design you would change, and
+why.** Not something you ran out of time for — something you think is wrong. You
+did not choose this design, and you are the first person to have actually built
+it. Anything in sections 1 to 4 is fair game, including the parts marked not in
+scope.

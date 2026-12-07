@@ -55,8 +55,8 @@ half-finished ones.
 
 | Pts | For |
 | --- | --- |
-| 1 | **5a and 5b**: the diagram is redrawn to match the code you actually wrote, with a reason for each change. An honest "nothing changed" with a reason counts. |
-| 1 | **5c, 5d and 5e**: the feature request that was hardest to turn into classes, one thing you would change about the design, and a specific statement of what is unfinished |
+| 1 | **5a**: the diagram is redrawn to match the code you actually wrote, and **5b** gives a reason for each change. An honest "nothing changed" with a reason counts. |
+| 1 | **5b**, second part: one thing about the design you would change, and why. It has to be something you think is wrong, not something you ran out of time for. |
 
 ## `README.md` — 2 points
 
