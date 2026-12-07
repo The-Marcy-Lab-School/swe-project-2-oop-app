@@ -55,7 +55,7 @@ half-finished ones.
 
 | Pts | For |
 | --- | --- |
-| 1 | **5a**: the diagram is redrawn to match the code you actually wrote, and **5b** gives a reason for each change. An honest "nothing changed" with a reason counts. |
+| 1 | **5a**: the diagram is updated to match the code you actually wrote, and **5b** gives a reason for each change. "Nothing changed", with a reason, counts in full. |
 | 1 | **5c**: one thing about the design you would change, and why. It has to be something you think is wrong, not something you ran out of time for. |
 
 ## `README.md` — 2 points

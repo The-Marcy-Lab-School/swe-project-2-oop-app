@@ -76,8 +76,8 @@ how long it should take and what to do if you run over.
 | 4 | `src/program.py` | 50 min | Four methods, in the order they appear in the file |
 | 5 | `tests/test_program.py` | 25 min | Two tests |
 
-Then **15 minutes** on `docs/DESIGN.md` section 5, where you redraw the class
-diagram as your code actually is and say what changed.
+Then **15 minutes** on `docs/DESIGN.md` section 5, where you update the class
+diagram to match the code you wrote and say what changed.
 
 Every rule has a number — R1 to R7 — and they are all listed in
 `docs/DESIGN.md` **section 3**. The files point you at the ones they need.
@@ -130,9 +130,9 @@ Sections 1, 2, 4 and 5 have no reference file.
    ever go red something is wrong with your setup rather than your code.
 3. **`docs/DESIGN.md` section 5**, which is three things and nothing that
    `README.md` already asks:
-   - **5a**, the **updated diagram** — copy the one from section 4 and change it
-     to match your code, leaving section 4's copy alone so the two can be read
-     side by side.
+   - **5a**, the **updated diagram** — copy the one from section 4 and add your
+     updates to it. You are not drawing a new one. Leave section 4's copy alone
+     so the two can be read side by side.
    - **5b**, why each thing changed.
    - **5c**, **one thing about the design you would change**, and why.
 4. **`README.md`**, all five answers filled in. **It is worth 2 points.** The

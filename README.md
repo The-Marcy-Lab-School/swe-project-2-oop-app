@@ -30,7 +30,7 @@ removed. `main` still has every one of them and is untouched.
 | Marks | **32 points, section by section.** `DESIGN.md` section 5 and `README.md` are worth **2** each — at 1 point apiece a fellow under time pressure correctly skips them, and skipping them loses the thing we wanted them for. |
 | Rubrics | **One, and fellows can see it.** `starter/RUBRIC.md` is the whole of it. There is no second instructor version — marking nothing a fellow was not told about is the point. Grading guidance lives in **Grading** below, in this document, which is not fellow-facing and comes out before any merge. |
 | Worked `@property` | **Provided** on `Volunteer`. Syntax recall is noise in four hours. Fellows still write their own on `Session`. |
-| `DESIGN.md` and the UML | **No longer written from scratch, but still updated.** Sections 1–4 are given: the requirements as a product developer wrote them up, with the diagram as expected. **Section 5 is theirs**, filled in at the end — they **redraw the diagram to match the code they actually wrote**, say why each thing changed, and name one thing about the design they would change. Three parts only, so nothing in it repeats `README.md`. Authoring a design document costs forty-five minutes and grades slowly; correcting one costs fifteen and cannot be faked without having built the thing. |
+| `DESIGN.md` and the UML | **No longer written from scratch, but still updated.** Sections 1–4 are given: the requirements as a product developer wrote them up, with the diagram as expected. **Section 5 is theirs**, filled in at the end — they **update the given diagram to match the code they actually wrote** rather than drawing a new one, say why each thing changed, and name one thing about the design they would change. Three parts only, so nothing in it repeats `README.md`. Authoring a design document costs forty-five minutes and grades slowly; correcting one costs fifteen and cannot be faked without having built the thing. |
 
 ## What fellows build in four hours
 
@@ -327,7 +327,7 @@ being committed: `pytest` gives **2 passed, 2 skipped** on a fresh clone, and
 | `starter/PROJECT.md` | The brief. Setup, the first fifteen minutes, the five sections in order, what not to edit, what to hand in, extra credit, common mistakes. |
 | `starter/RUBRIC.md` | **32 points, fellow-facing.** They delete it before submitting. |
 | `starter/README.md` | Five questions, worth 2 points: how to run it, what works and what does not, whether they used the reference, what order they built in and whether they changed their mind, and the hardest part and how they worked it out. |
-| `starter/docs/DESIGN.md` | Sections 1–4 given. Section 5 is theirs and is only two parts, chosen not to repeat `README.md`: **5a** the redrawn diagram, **5b** why each change, **5c** one thing about the design they would change. |
+| `starter/docs/DESIGN.md` | Sections 1–4 given. Section 5 is theirs and is three parts, chosen not to repeat `README.md`: **5a** the updated diagram, **5b** why each change, **5c** one thing about the design they would change. |
 | `starter/src/` | `volunteer.py`, `cli.py`, `seed.py` given · `session.py` theirs · `placement.py`, `program.py` started |
 | `starter/tests/` | `test_example.py` given and green · `test_program.py` two skips |
 | `starter/reference/placement.py` | The one reference file. |

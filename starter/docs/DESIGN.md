@@ -161,13 +161,13 @@ only person who knows how those requirements turned into classes.
 
 ### 5a. The updated diagram (FILL IN)
 
-**Copy the diagram from section 4 down here, and change it so it matches the
-code you wrote.** Leave the one in section 4 alone — the point is that someone
-can hold the two side by side and see what building it taught you.
+**Copy the diagram from section 4 down here and add your updates to it.** You do
+not need to draw a new one — edit the copy. Leave the diagram in section 4 alone,
+so the two can be read side by side.
 
-Change whatever is now wrong. Add attributes and methods you added. Rename what
-you renamed. Mark anything you did not build with `NOT BUILT`. If it is the same,
-say so and move on; an honest "no changes" beats an invented one.
+Add the attributes and methods you added. Rename what you renamed. Mark anything
+you did not build with `NOT BUILT`. If your code matched the diagram, write one
+line saying so and move on.
 
 ```
 (your diagram here)
