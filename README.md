@@ -428,6 +428,15 @@ fellow actually worked show how they turned a written requirement into classes
 under time pressure, which a four-hour code sample cannot show on its own. Read
 them even when the code is obviously strong or obviously weak.
 
+**The answer to watch for in 5d.** The design has a real hole in it, left there
+on purpose: cancelling a placement does not free the session or return the
+volunteer's hours, so a cancelled session stays staffed forever. `DESIGN.md`
+section 2 now says this is out of scope, so a fellow who implements an undo has
+misread the brief rather than improved it — do not reward it, and do not
+penalize it beyond the time they lost. But a fellow who names it in **5d** has
+found the sharpest criticism available of the design they were handed, which is
+exactly what that question asks for. Treat it as the model answer.
+
 Mark `README.md` 4 and 5 on whether the answer is **specific**, not on whether
 the fellow worked the way you would have. "I built Section 4's reports before
 `place()` because they only needed Placement" is full marks. "It was hard but I

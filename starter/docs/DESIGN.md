@@ -52,6 +52,14 @@ Translated from the above. These are the features, in the order they matter.
    - every session, what kind it is, and who is on it
    - every placement that was missed, and which volunteer it belonged to
 
+**Not in scope.** The director did not ask to *undo* anything, so nothing here
+frees a session back up or gives a volunteer their hours back. Marking a
+placement `cancelled` records that it was called off; it does **not** unstaff the
+session or reduce `hours_committed`, and you are not asked to make it do either.
+
+Build what is above and nothing more. If you think that is the wrong call, say so
+in section 5d — that is what 5d is for.
+
 ## 3. The rules, as numbers
 
 | # | Rule |
