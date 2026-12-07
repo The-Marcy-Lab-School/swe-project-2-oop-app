@@ -86,7 +86,7 @@ explaining:
 | `src/volunteer.py` | **Given** | **The worked example** — a non-public attribute behind a validating `@property` that raises `ValueError`, plus a `__repr__`. |
 | `pytest.ini` | **Given** | `pythonpath = src`. Verified: without it a test importing from `src/` dies at collection with `ModuleNotFoundError`, which is unrecoverable in a timed sitting. |
 | `tests/test_example.py` | **Given** | One passing test using `pytest.raises`. Green on minute one means a later red test is their code, not their setup. |
-| `reference/session.py`<br>`reference/placement.py` | **Given**, for use only if stuck | See **The reference folder** below. |
+| `reference/session.py`<br>`reference/placement.py` | **Given**, for use only if stuck | See **The dependency problem** below. |
 | `src/session.py` | **Theirs** | The superclass and two subclasses. |
 | `src/placement.py` | **Started** | The status values are given as a list at the top; each transition has its name and a description of what it must refuse. |
 | `src/program.py` | **Started** | Two methods written, four left to write. |
@@ -124,21 +124,29 @@ which line performs it; one thing they would change about the design they were
 handed; and **what is not finished**. The last one gives partial credit somewhere
 to live.
 
-### The reference folder
+## The dependency problem
 
-**What it is.** A folder called `reference/` holding **two finished, working
-Python files** — one for the subclasses, one for the intermediary. They are real
-code that satisfies the spec. Nothing in the program imports them, and nothing
-uses them, until a fellow chooses to copy one into their own file.
+"Move on" is useless advice if the next section cannot be built without this
+one, and the coordinator is downstream of everything:
 
-**Why it exists.** Those two sections block later work. Without them there is no
-coordinator to build and nothing to report on. Rather than let a fellow lose
-three hours to being stuck on the first thing, they can take the finished version
-and keep going.
+```
+  the subclasses ─┐
+  the @property  ─┼─→  the coordinator's methods  ─→  the tests
+  the intermediary ┘
+```
 
-**How a fellow uses it.** Past the section's sixty minutes: copy the matching
-file's contents into their own file, write one line in their `README.md` saying
-they used it, carry on with the next section.
+A fellow stuck at minute 60 was locked out of three hours. Three fixes.
+
+### 1. A `reference/` folder, for those two sections only
+
+**What it is.** A folder holding **two finished, working Python files** — one for
+the subclasses, one for the intermediary. Real code that satisfies the spec.
+Nothing imports them and nothing uses them until a fellow chooses to copy one
+into their own file.
+
+**How a fellow uses it.** Past that section's sixty minutes: copy the file's
+contents into their own file, write one line in their `README.md` saying they
+used it, carry on with the next section.
 
 **What it costs them.** That section scores **zero**. Every later section scores
 normally. A fellow who takes one reference at minute 60 and finishes the rest
@@ -157,40 +165,26 @@ depends on it.** Nothing else qualifies:
 | The coordinator | **no** | Nothing downstream |
 | The tests | **no** | Nothing downstream |
 
-**Why it will not be abused.** Three things. The files are deliberately
-**minimum viable** — bare refusal messages, a plain `__repr__`, nothing more — so
-taking one unblocks you and buys you nothing elegant. They are in git from the
-first commit, so `git diff` shows exactly what a fellow wrote. And each one costs
-that section's points, so a system assembled from both scores near nothing.
-**A working program is not the grade** — graders read the `README.md` note and
-the diff before reading any code.
+**Why it will not be abused.** The files are deliberately **minimum viable** —
+bare refusal messages, a plain `__repr__`, nothing more — so taking one unblocks
+you and buys you nothing elegant. They are in git from the first commit, so
+`git diff` shows exactly what a fellow wrote. And each costs that section's
+points, so a system assembled from both scores near nothing. **A working program
+is not the grade** — graders read the `README.md` note and the diff before
+reading any code.
 
-## The dependency problem
+### 2. The tests requirement names no class
 
-"Move on" is useless advice if the next section cannot be built without this
-one, and the coordinator is downstream of everything:
+"Write two tests against any part of the system you have built." A fellow who
+only finished the subclasses still earns it in full. Costs nothing, removes a
+whole cascade.
 
-```
-  the subclasses ─┐
-  the @property  ─┼─→  the coordinator's methods  ─→  the tests
-  the intermediary ┘
-```
+### 3. The coordinator's methods are ordered independent-first
 
-A fellow stuck at minute 60 was locked out of three hours. Three fixes.
-
-**1. A reference for the two sections that block later work** — not one per
-section. Described in full under **The reference folder** above: two finished
-files, usable past a section's sixty minutes, costing that section's points and
-leaving every later section fully available.
-
-**2. The tests requirement names no class.** "Write two tests against any part of
-the system you have built." A fellow who only finished the subclasses still earns
-it in full. Costs nothing, removes a whole cascade.
-
-**3. The coordinator's methods are ordered independent-first** — the report
-needing only the subclasses, then the report needing only the intermediary, then
-the return, then the action with both refusals last, since it is the convergence
-point. A fellow who never reaches it still has three working methods.
+The report needing only the subclasses, then the report needing only the
+intermediary, then the return, then the action with both refusals last, since it
+is the convergence point. A fellow who never reaches it still has three working
+methods.
 
 ## The domain
 
