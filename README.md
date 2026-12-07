@@ -30,7 +30,7 @@ removed. `main` still has every one of them and is untouched.
 | Marks | **32 points, section by section.** `DESIGN.md` section 5 and `README.md` are worth **2** each — at 1 point apiece a fellow under time pressure correctly skips them, and skipping them loses the thing we wanted them for. |
 | Rubrics | **One, and fellows can see it.** `starter/RUBRIC.md` is the whole of it. There is no second instructor version — marking nothing a fellow was not told about is the point. Grading guidance lives in **Grading** below, in this document, which is not fellow-facing and comes out before any merge. |
 | Worked `@property` | **Provided** on `Volunteer`. Syntax recall is noise in four hours. Fellows still write their own on `Session`. |
-| `DESIGN.md` and the UML | **No longer written from scratch, but still updated.** Sections 1–4 are given: the requirements as a product developer wrote them up, with the diagram as expected. **Section 5 is theirs**, filled in at the end — they **redraw the diagram to match the code they actually wrote**, say why each thing changed, and name one thing about the design they would change. It is two parts only, so nothing in it repeats `README.md`. Authoring a design document costs forty-five minutes and grades slowly; correcting one costs fifteen and cannot be faked without having built the thing. |
+| `DESIGN.md` and the UML | **No longer written from scratch, but still updated.** Sections 1–4 are given: the requirements as a product developer wrote them up, with the diagram as expected. **Section 5 is theirs**, filled in at the end — they **redraw the diagram to match the code they actually wrote**, say why each thing changed, and name one thing about the design they would change. Three parts only, so nothing in it repeats `README.md`. Authoring a design document costs forty-five minutes and grades slowly; correcting one costs fifteen and cannot be faked without having built the thing. |
 
 ## What fellows build in four hours
 
@@ -327,7 +327,7 @@ being committed: `pytest` gives **2 passed, 2 skipped** on a fresh clone, and
 | `starter/PROJECT.md` | The brief. Setup, the first fifteen minutes, the five sections in order, what not to edit, what to hand in, extra credit, common mistakes. |
 | `starter/RUBRIC.md` | **32 points, fellow-facing.** They delete it before submitting. |
 | `starter/README.md` | Five questions, worth 2 points: how to run it, what works and what does not, whether they used the reference, what order they built in and whether they changed their mind, and the hardest part and how they worked it out. |
-| `starter/docs/DESIGN.md` | Sections 1–4 given. Section 5 is theirs and is only two parts, chosen not to repeat `README.md`: **5a** the redrawn diagram, **5b** why each change plus one thing about the design they would change. |
+| `starter/docs/DESIGN.md` | Sections 1–4 given. Section 5 is theirs and is only two parts, chosen not to repeat `README.md`: **5a** the redrawn diagram, **5b** why each change, **5c** one thing about the design they would change. |
 | `starter/src/` | `volunteer.py`, `cli.py`, `seed.py` given · `session.py` theirs · `placement.py`, `program.py` started |
 | `starter/tests/` | `test_example.py` given and green · `test_program.py` two skips |
 | `starter/reference/placement.py` | The one reference file. |
@@ -397,8 +397,8 @@ only the second has a professionalism problem worth a conversation.
 
 **3. Read `docs/DESIGN.md` section 5 and `README.md`.** Put 5a's diagram next to
 section 4's and read the delta; it is the fastest honest summary of what they
-built. 5b says what they think is wrong with the design, and `README.md` question
-2 says where to stop looking.
+built. 5c says what they think is wrong with the design, and `README.md`
+question 2 says where to stop looking.
 
 ### Four discriminators
 
@@ -424,19 +424,19 @@ was free, so a refused placement still costs the volunteer hours. Check
 
 `DESIGN.md` section 5 and `README.md` 4–5 are 3 points between them, but they
 are the most useful part of the submission: the diagram delta, the design
-criticism in 5b, and how a fellow actually worked show how they turned a written
+criticism in 5c, and how a fellow actually worked show how they turned a written
 requirement into classes under time pressure, which a four-hour code sample
 cannot show on its own. Read them even when the code is obviously strong or
 obviously weak.
 
-**The answer to watch for in 5b.** The design has a real hole in it, left there
+**The answer to watch for in 5c.** The design has a real hole in it, left there
 on purpose: cancelling a placement does not free the session or return the
 volunteer's hours, so a cancelled session stays staffed forever. `DESIGN.md`
 section 2 now says this is out of scope, so a fellow who implements an undo has
 misread the brief rather than improved it — do not reward it, and do not
-penalize it beyond the time they lost. But a fellow who names it in **5b**'s second part has found the sharpest
-criticism available of the design they were handed, which is exactly what that
-question asks for. Treat it as the model answer.
+penalize it beyond the time they lost. But a fellow who names it in **5c** has found the sharpest criticism available
+of the design they were handed, which is exactly what that question asks for.
+Treat it as the model answer.
 
 Mark `README.md` 4 and 5 on whether the answer is **specific**, not on whether
 the fellow worked the way you would have. "I built Section 4's reports before

@@ -128,13 +128,13 @@ Sections 1, 2, 4 and 5 have no reference file.
 2. **`pytest` passing.** The two given tests must still pass **even after you
    add your code**. They cover `volunteer.py`, which you do not touch, so if they
    ever go red something is wrong with your setup rather than your code.
-3. **`docs/DESIGN.md` section 5**, which is two things and nothing that
+3. **`docs/DESIGN.md` section 5**, which is three things and nothing that
    `README.md` already asks:
    - **5a**, the **updated diagram** — copy the one from section 4 and change it
      to match your code, leaving section 4's copy alone so the two can be read
      side by side.
-   - **5b**, why each thing changed, and **one thing about the design you would
-     change and why**.
+   - **5b**, why each thing changed.
+   - **5c**, **one thing about the design you would change**, and why.
 4. **`README.md`**, all five answers filled in. **It is worth 2 points.** The
    headings are already in the file; replace the italic prompt under each one. A
    sentence or a few bullets each is plenty.
