@@ -15,7 +15,7 @@ without help, and rehearses the shape of a take-home interview.
 | Higher-order functions | **Not required.** Agreed with Ben from v1 of Mod2 that advanced functions and the fundamentals are enough. A forgotten parenthesis in `@requires_status("paid")` raises nothing, prints nothing, does nothing — a twenty-minute silent hole in a timed sitting. They reappear as the second **If you finish early** item, where nothing depends on getting them right. |
 | `REFLECTIONS.md` and the share-out | **Dropped.** Reflection on the project is assessed separately. |
 | Marks | **32 points, section by section.** `DESIGN.md` section 5 and `README.md` are worth **2** each — at 1 point apiece a fellow under time pressure correctly skips them, and skipping them loses the thing we wanted them for. |
-| The instructor rubric | **Stays on this branch.** `docs/RUBRIC-INSTRUCTOR.md` is the same 32 points fellows see, plus the grading order and the reference check, so it is reviewable here alongside everything it marks. |
+| Rubrics | **One, and fellows can see it.** `starter/RUBRIC.md` is the whole of it. There is no second instructor version — marking nothing a fellow was not told about is the point. Grading guidance lives in **Grading** below, in this document, which is not fellow-facing and comes out before any merge. |
 | Worked `@property` | **Provided** on `Volunteer`. Syntax recall is noise in four hours. Fellows still write their own on `Session`. |
 | `DESIGN.md` and the UML | **No longer written from scratch, but still updated.** Sections 1–4 are given: the requirements as a product developer wrote them up, with the diagram as expected. **Section 5 is theirs**, filled in at the end — they **redraw the diagram to match the code they actually wrote**, say why each thing changed, and name the feature request that was hardest to turn into classes. Authoring a design document costs forty-five minutes and grades slowly; correcting one costs fifteen and cannot be faked without having built the thing. |
 
@@ -317,7 +317,6 @@ being committed: `pytest` gives **2 passed, 2 skipped** on a fresh clone, and
 | `starter/src/` | `volunteer.py`, `cli.py`, `seed.py` given · `session.py` theirs · `placement.py`, `program.py` started |
 | `starter/tests/` | `test_example.py` given and green · `test_program.py` two skips |
 | `starter/reference/placement.py` | The one reference file. |
-| `docs/RUBRIC-INSTRUCTOR.md` | Not fellow-facing. Same 32 points, plus the grading order and the reference check. |
 | `scripts/check_reference_use.py` | The reference checker. |
 
 **The 32 points.** Section 1 (the subclasses) 7 · Section 2 (the property) 5 ·
@@ -334,12 +333,93 @@ matter: both refusals fire and leave nothing behind, the session report runs ove
 mixed subtypes with no type check, a refused placement costs the volunteer no
 hours, and **the two given tests still pass with a full solution in place**.
 
+## Grading
+
+Fellows are marked only against `starter/RUBRIC.md`, which they can read from
+minute one. This section is how to apply it, not a second rubric.
+
+### Do these three before reading any code
+
+Two minutes per submission, and they tell you where to look.
+
+**1. Does it run from a fresh clone?**
+
+```
+git clone <their repo> && cd <repo>
+python3 -m venv .venv && source .venv/bin/activate && pip install pytest
+pytest && python src/cli.py
+```
+
+`tests/test_example.py` covers `volunteer.py`, which fellows do not edit. **If
+those two tests fail, suspect their environment, not their code** — do not take
+Section 5's point for it.
+
+**2. Check the reference.**
+
+```
+python scripts/check_reference_use.py <their repo>
+```
+
+It compares `src/placement.py` against `reference/placement.py` with comments and
+docstrings stripped, so deleting the header or renaming a variable does not hide
+a copy. Calibrated against three test submissions:
+
+| Score | Means |
+| --- | --- |
+| 100% | Identical. Section 3 scores 0. |
+| 93%+ | The reference with cosmetic edits. Section 3 scores 0. |
+| 80–93% | Read both side by side before deciding. |
+| under 50% | Their own work, even where the behavior matches. |
+
+Run it **before** reading `README.md` question 3, then compare the two. The
+first `README.md` point is partly for their account matching what you find, so
+an accurate Q2 and Q3 earns it and overclaiming does not. A fellow who used the
+reference and said so and one who used it and did not **both lose Section 3** —
+only the second has a professionalism problem worth a conversation.
+
+**3. Read `docs/DESIGN.md` section 5 and `README.md`.** Put 5a's diagram next to
+section 4's and read the delta; it is the fastest honest summary of what they
+built. 5d says what they think is wrong with the design, 5e says where to stop
+looking.
+
+### Four discriminators
+
+**Sections are independent.** Nothing is withheld because something else is
+unfinished. Sections 1, 3 and 4 working with no tests is 20 of 32, and that is a
+real pass.
+
+**Section 2, the 3 points.** The discriminator is *leaves the first one in
+place*. A setter that raises but has already overwritten the attribute gets 1 of
+3 — it is the exact mistake the Mod 2 assignments drilled, and the given
+`Volunteer` shows the correct order.
+
+**Section 4, `session_report`.** One `isinstance()` or `type()` in that loop
+takes both points even if the output is perfect. Making the check unnecessary
+was the whole point of Section 1.
+
+**Section 4, `place`, the 3 points.** Both refusals must change nothing. The
+common partial failure is adding the hours before checking whether the session
+was free, so a refused placement still costs the volunteer hours. Check
+`hours_committed` after a refusal.
+
+### What is diagnostic rather than scored
+
+`DESIGN.md` section 5 and `README.md` 4–5 are 3 points between them, but they
+are the most useful part of the submission: the diagram delta, 5c, and how a
+fellow actually worked show how they turned a written requirement into classes
+under time pressure, which a four-hour code sample cannot show on its own. Read
+them even when the code is obviously strong or obviously weak.
+
+Mark `README.md` 4 and 5 on whether the answer is **specific**, not on whether
+the fellow worked the way you would have. "I built Section 4's reports before
+`place()` because they only needed Placement" is full marks. "It was hard but I
+figured it out" is not.
+
 ## Still open
 
-- Internal notes and this whole document come out of `README.md` before any
-  merge to `main`. `docs/RUBRIC-INSTRUCTOR.md` and
-  `scripts/check_reference_use.py` stay — they are instructor material, not
-  fellow material, and `starter/` is what fellows receive.
+- This whole document, including **Grading**, comes out of `README.md` before
+  any merge to `main`. `scripts/check_reference_use.py` is the only other thing
+  fellows do not receive; `starter/` is their whole world.
 - Whether the reference folder is announced at the sixty-minute mark, written
   into the brief from the start, or handed out on request. The brief currently
   takes the second option. `scripts/check_reference_use.py` makes the record
