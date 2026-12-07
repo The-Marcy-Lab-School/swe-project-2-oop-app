@@ -2,7 +2,7 @@
 
 **Sections 1 to 4 are written for you.** They are the requirements as a product
 developer wrote them up after talking to the Homework Hub's director: the
-problem in her words, turned into features you can build, with every rule
+problem in their own words, turned into features you can build, with every rule
 written as a number. Read them before you write any code. They are the whole
 specification — if something is not in here, you are not expected to build it.
 
@@ -28,7 +28,7 @@ how your code actually turned out and why.
 > I don't need an app. I need something that won't let me double-book a session
 > and won't let me overload a volunteer."
 >
-> — Director, The Homework Hub
+> — The Director, The Homework Hub
 
 ## 2. The feature requests
 
@@ -121,14 +121,14 @@ for a different volunteer. There is nowhere else for it to live.
 
 ---
 
-## 5. What you actually built
+## 5. What you actually built (FILL IN)
 
 **Fifteen minutes, at the end.** This is not a reflection. Sections 1 to 4 were
 written before any code existed, by someone who had talked to the director but
 had not built anything. You are the only person who knows how those
 requirements actually turned into classes, and this is where you say so.
 
-### 5a. The updated diagram
+### 5a. The updated diagram (FILL IN)
 
 **Copy the diagram from section 4 down here, and change it so it matches the
 code you wrote.** Leave the one in section 4 alone — the point is that someone
@@ -142,7 +142,7 @@ say so and move on; an honest "no changes" beats an invented one.
 (your diagram here)
 ```
 
-### 5b. Why each change
+### 5b. Why each change (FILL IN)
 
 One line per change you made above. If nothing changed, write one line saying
 the diagram survived contact with the code.
@@ -151,17 +151,17 @@ the diagram survived contact with the code.
 | --- | --- |
 |  |  |
 
-### 5c. Which feature request was hardest to turn into classes
+### 5c. Which feature request was hardest to turn into classes (FILL IN)
 
 Point at one of the five in section 2 and say what was not obvious about it:
 what the requirement did not tell you, and what you decided instead.
 
-### 5d. One thing you would change about the design you were handed
+### 5d. One thing you would change about the design you were handed (FILL IN)
 
 You did not choose this design. Now that you have built it, say where it is
 wrong.
 
-### 5e. What is not finished
+### 5e. What is not finished (FILL IN)
 
 Be specific. A method name and what it does not do yet is worth more than "I ran
 out of time".

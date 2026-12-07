@@ -100,7 +100,7 @@ explaining:
 
 | File | State | Why |
 | --- | --- | --- |
-| `docs/DESIGN.md` | **Given in part** | Sections 1–4 are written for them: the stakeholder's problem in her own words, the feature requests a product developer translated it into, every rule as a number, and the class diagram as expected. **Section 5 is theirs, filled in at the end** — where their code differs from the diagram, one thing they would change about the design they were handed, what is unfinished, and whether they used `reference/`. In a four-hour build this document is load-bearing: one ambiguity in it costs a fellow twenty minutes they cannot get back. |
+| `docs/DESIGN.md` | **Given in part** | Sections 1–4 are written for them: the stakeholder's problem in their own words, the feature requests a product developer translated it into, every rule as a number, and the class diagram as expected. **Section 5 is theirs, filled in at the end** — where their code differs from the diagram, one thing they would change about the design they were handed, what is unfinished, and whether they used `reference/`. In a four-hour build this document is load-bearing: one ambiguity in it costs a fellow twenty minutes they cannot get back. |
 | `src/cli.py` | **Given** | The whole menu loop and every `input()` validation. Mod 1 organization, not Mod 2: forty-five minutes that prove nothing about OOP. |
 | `src/seed.py` | **Given** | Starting data. A program with no data looks broken, and "is it me or is it empty" burns the orientation window. |
 | `src/volunteer.py` | **Given** | **The worked example** — a non-public attribute behind a validating `@property` that raises `ValueError`, plus a `__repr__`. |

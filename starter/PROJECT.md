@@ -9,20 +9,20 @@ runs homework help at two community centers and three school cafeterias — abou
 forty volunteers and a couple of hundred kids over a term — and the whole thing
 is tracked in a group chat and on a clipboard.
 
-**The problem she needs solved.** Two things go wrong constantly:
+**The problem the director needs solved.** Two things go wrong constantly:
 
 - **Volunteers get double-booked.** Two people think they have the same Wednesday
   slot, or nobody does, and twelve kids turn up to a session with no adult.
 - **Volunteers burn out.** The ones who say yes to everything quit within weeks,
-  and when they go she loses them *and* all of their students at once.
+  and when they go the program loses them *and* all of their students at once.
 
-She is not asking for an app. She is asking for something that will not let her
-double-book a session and will not let her overload a volunteer.
+The director is not asking for an app. They are asking for something that will
+not let them double-book a session and will not let them overload a volunteer.
 
-**What you have been given.** A product developer has already interviewed her.
-They turned what she said into five numbered feature requests, wrote every rule
-down as a number, and drew a class diagram showing how they expect it to be
-built. All of that is in [`docs/DESIGN.md`](docs/DESIGN.md), sections 1 to 4.
+**What you have been given.** A product developer has already interviewed the
+director. They turned what the director said into five numbered feature
+requests, wrote every rule down as a number, and drew a class diagram showing
+how they expect it to be built. All of that is in [`docs/DESIGN.md`](docs/DESIGN.md), sections 1 to 4.
 
 **Your job.** Translate those requirements into working Python. Then, at the end,
 **update the design document** so it describes the system you actually built
@@ -87,8 +87,14 @@ own.
 feels like a Python problem is a "what is supposed to happen" problem, and
 `docs/DESIGN.md` answers that.
 
-**Run the program.** `python src/cli.py` works at every stage. Anything
-unwritten says so and hands you back the menu.
+**Run `python src/cli.py` after you finish each section**, and any time you are
+not sure something works. It runs at every stage, including right now before you
+have written anything: whatever is not written yet prints "not written yet" and
+hands you back the menu, so nothing you have left for later can crash it.
+
+Running it after each section is how you catch a mistake while you still
+remember what you were doing. Fellows who write all five sections and run it for
+the first time at the end are debugging five things at once.
 
 **Past the time on the file, move on.** A half-finished Section 3 plus a
 finished Section 4 beats a perfect Section 3 and nothing else.
@@ -128,9 +134,9 @@ done and committed.
 2. **Write a decorator.** All three methods in `placement.py` begin with the same
    status check. Replace it with one decorator that refuses the call when the
    status is wrong.
-3. **Propose a sixth feature.** The director asked for five. Write up a sixth she
-   did not ask for but would want, in the style of `docs/DESIGN.md` section 2,
-   and show where it would sit in your diagram.
+3. **Propose a sixth feature.** The director asked for five. Write up a sixth
+   they did not ask for but would want, in the style of `docs/DESIGN.md`
+   section 2, and show where it would sit in your diagram.
 
 ## Common ways this goes wrong
 
@@ -142,4 +148,3 @@ done and committed.
 | A refusal that prints a message and then does the thing anyway | Check the rule **first**, change the data **second**. After a refusal, every value must be exactly what it was before. |
 | Changing a status by assigning to it — `placement._status = "held"` | Call `placement.mark_held()`. Statuses change through methods so the rule runs every time. That is also why `status` has no setter. |
 | Spending an hour on the first thing that broke | Past the time written on the file, note where you got to and move to the next section. |
-| Writing all five sections and running it for the first time at the end | Run `python src/cli.py` after every section. |
