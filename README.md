@@ -188,23 +188,14 @@ methods.
 
 ## The domain
 
-### Already used in Mod 2
+**The Homework Hub.** A new scenario, built for this project. It is not used by
+the case study, the Mod 2 assignments, the assessment exhibits, or either path of
+the five-day project, so nothing a fellow has already seen gives them a head
+start on the design.
 
-| Artifact | Domain |
-| --- | --- |
-| Case study | **A venue and its events** — so the library is *not* the case study |
-| Assignments | Boro Bikes, a bike share |
-| Assessment exhibits | A gym's memberships · a rec center's court bookings · a food order |
-| Project paths | Borough Food Rescue · The Library of Things |
-
-Between the bike share, the gym and the courts, "sign a thing out and bring it
-back" is well covered.
-
-### The Homework Hub
-
-A volunteer tutoring program in two community centers and three school
-cafeterias, matching volunteers to middle schoolers who asked for help, currently run on a
-group chat and a clipboard. Two things keep going wrong: a volunteer is
+A volunteer tutoring program running in two community centers and three school
+cafeterias, matching volunteers to middle schoolers who asked for help, currently
+run on a group chat and a clipboard. Two things keep going wrong: a volunteer is
 double-booked and twelve kids sit with no adult, and a volunteer who said yes to
 everything burns out in three weeks and drops every student at once.
 
@@ -213,30 +204,10 @@ everything burns out in three weeks and drops every student at once.
 | Worked example | `Volunteer`, with a weekly-hours limit behind a validating property |
 | Superclass, two subclasses | `Session`, with `OneToOne` and `SmallGroup` |
 | What they answer differently | How many students it seats, how long it runs |
-| Intermediary | `Placement` — a tutor, a session, a status: `scheduled`, `held`, `missed` |
+| Intermediary | `Placement` — a volunteer, a session, and a status: `scheduled`, `held`, `missed` |
 | Coordinator | `Program` |
 | Refusal 1 | The session is already staffed |
 | Refusal 2 | The volunteer is at their weekly-hours limit |
-
-**Why.** Not a lending system and not an events system, so it collides with
-nothing above. It is education work, worth more on these fellows' résumés than
-inventory. And the refusals carry weight, which is what makes the
-guard-versus-edge-case reasoning land: refusing a tutor's twelfth hour is not
-bureaucracy, it stops one burned-out volunteer dropping twelve kids at once.
-
-**The entity is `Volunteer`, not `Tutor`, deliberately.** "Tutor mode" is already
-the Mod 2 term for how fellows may use AI, and Marcy's own tutors are people
-fellows go to for help. A `Tutor` class would collide with both.
-
-**The cost:** an hours limit is less visible than "on the shelf or not," so the
-spec must state the number and say plainly how hours are counted.
-
-**Alternative — a warming center.** Sites with beds; a family room and an
-individual bed differing in occupancy and vacate time; a `Stay` moving through
-`reserved`, `checked_in`, `checked_out`, `no_show`. Higher stakes, genuinely not
-a lending system. Not my lead because a bed inside a room inside a site is one
-more layer of modeling than four hours allows, and "reserved" sits next door to
-the venue case study.
 
 ## Objectives and skills kept
 
