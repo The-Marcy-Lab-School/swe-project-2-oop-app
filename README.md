@@ -5,10 +5,6 @@ Working document. Not fellow-facing. The five-day project on `main` is unchanged
 **Why.** Four hours in person, written alone, tells us what a fellow can do
 without help, and rehearses the shape of a take-home interview.
 
-> This file sits at `README.md` so it renders when you open the branch. Before
-> any merge it moves to `docs/` and `README.md` becomes the four-question file
-> fellows fill in. The original student README is at
-> `docs/README-student-original.md`.
 
 ## Decided
 
