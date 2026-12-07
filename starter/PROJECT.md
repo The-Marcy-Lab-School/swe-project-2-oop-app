@@ -46,7 +46,8 @@ if you run out of time, what you did finish still counts.
 | 4 | `src/program.py` | 50 min | Four methods, in the order given |
 | 5 | `tests/test_program.py` | 25 min | Two tests |
 
-Then **fifteen minutes** on `docs/DESIGN.md` section 5, and commit.
+Then **fifteen minutes** on `docs/DESIGN.md` section 5 — where you **redraw the
+class diagram as your code actually is** and say what changed — and commit.
 
 ### Files you must not edit
 
@@ -84,7 +85,9 @@ hours on one file is the failure.
 2. **`pytest` passing.** The two given tests must still pass. They cover
    `volunteer.py`, which you do not touch, so if they ever go red something is
    wrong with your setup rather than your code.
-3. **`docs/DESIGN.md` section 5**, filled in.
+3. **`docs/DESIGN.md` section 5**, filled in — including the **updated
+   diagram**. Copy the one from section 4 and change it to match your code.
+   Leave section 4's copy alone, so the two can be read side by side.
 4. **`README.md`**, answered. Two questions, including whether you used the
    reference file.
 5. **Delete `RUBRIC.md`** before you submit.
@@ -99,8 +102,9 @@ committed.
 2. **Write a decorator.** All three methods in `placement.py` start with the
    same status check. Replace it with one decorator that refuses the call from
    the wrong status.
-3. **Redraw the diagram** in `docs/DESIGN.md` section 5 as your code actually
-   is, instead of listing the differences.
+3. **Propose a sixth feature.** The director asked for five. Write up a sixth
+   she did not ask for but would want, in the style of section 2, and show
+   where it would sit in your diagram.
 
 ## Common ways this goes wrong
 

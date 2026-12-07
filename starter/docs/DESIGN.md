@@ -128,20 +128,40 @@ written before any code existed, by someone who had talked to the director but
 had not built anything. You are the only person who knows how those
 requirements actually turned into classes, and this is where you say so.
 
-**5a. Where your code differs from the diagram in section 4.** One line per
-difference — an attribute you added, a method you named differently, a class you
-split or merged, something in the diagram you did not build. A reason for each.
+### 5a. The updated diagram
 
-| Diagram says | Your code does | Why |
-| --- | --- | --- |
-|  |  |  |
+**Copy the diagram from section 4 down here, and change it so it matches the
+code you wrote.** Leave the one in section 4 alone — the point is that someone
+can hold the two side by side and see what building it taught you.
 
-**5b. Which feature request was hardest to turn into classes, and why.** Point
-at one of the five in section 2 and say what was not obvious about it: what the
-requirement did not tell you, and what you decided.
+Change whatever is now wrong. Add attributes and methods you added. Rename what
+you renamed. Mark anything you did not build with `NOT BUILT`. If it is the same,
+say so and move on; an honest "no changes" beats an invented one.
 
-**5c. One thing you would change about the design you were handed.** You did not
-choose this design. Now that you have built it, say where it is wrong.
+```
+(your diagram here)
+```
 
-**5d. What is not finished.** Be specific. A method name and what it does not do
-yet is worth more than "I ran out of time".
+### 5b. Why each change
+
+One line per change you made above. If nothing changed, write one line saying
+the diagram survived contact with the code.
+
+| What changed | Why |
+| --- | --- |
+|  |  |
+
+### 5c. Which feature request was hardest to turn into classes
+
+Point at one of the five in section 2 and say what was not obvious about it:
+what the requirement did not tell you, and what you decided instead.
+
+### 5d. One thing you would change about the design you were handed
+
+You did not choose this design. Now that you have built it, say where it is
+wrong.
+
+### 5e. What is not finished
+
+Be specific. A method name and what it does not do yet is worth more than "I ran
+out of time".

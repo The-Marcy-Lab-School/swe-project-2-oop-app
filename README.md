@@ -15,7 +15,7 @@ without help, and rehearses the shape of a take-home interview.
 | Higher-order functions | **Not required.** Agreed with Ben from v1 of Mod2 that advanced functions and the fundamentals are enough. A forgotten parenthesis in `@requires_status("paid")` raises nothing, prints nothing, does nothing — a twenty-minute silent hole in a timed sitting. They reappear as the second **If you finish early** item, where nothing depends on getting them right. |
 | `REFLECTIONS.md` and the share-out | **Dropped.** Reflection on the project is assessed separately. |
 | Worked `@property` | **Provided** on `Volunteer`. Syntax recall is noise in four hours. Fellows still write their own on `Session`. |
-| `DESIGN.md` and the UML | **No longer written from scratch.** Sections 1–4 are given: the requirements as a product developer wrote them up, with the diagram as expected. **Section 5 is theirs**, filled in at the end — how their code differs from that diagram, and why. Authoring a design document costs forty-five minutes and grades slowly; correcting one costs fifteen and cannot be done without having built the thing. |
+| `DESIGN.md` and the UML | **No longer written from scratch, but still updated.** Sections 1–4 are given: the requirements as a product developer wrote them up, with the diagram as expected. **Section 5 is theirs**, filled in at the end — they **redraw the diagram to match the code they actually wrote**, say why each thing changed, and name the feature request that was hardest to turn into classes. Authoring a design document costs forty-five minutes and grades slowly; correcting one costs fifteen and cannot be faked without having built the thing. |
 
 ## What fellows build in four hours
 
@@ -308,7 +308,7 @@ being committed: `pytest` gives **2 passed, 2 skipped** on a fresh clone, and
 | `starter/PROJECT.md` | The brief. Setup, the first fifteen minutes, the five sections in order, what not to edit, what to hand in, extra credit, common mistakes. |
 | `starter/RUBRIC.md` | **30 points, fellow-facing.** They delete it before submitting. |
 | `starter/README.md` | Two questions: how to run it, and whether they used the reference. |
-| `starter/docs/DESIGN.md` | Sections 1–4 given, section 5 theirs. |
+| `starter/docs/DESIGN.md` | Sections 1–4 given, section 5 theirs: the redrawn diagram, why each change, the hardest feature request, one thing they would change, what is unfinished. |
 | `starter/src/` | `volunteer.py`, `cli.py`, `seed.py` given · `session.py` theirs · `placement.py`, `program.py` started |
 | `starter/tests/` | `test_example.py` given and green · `test_program.py` two skips |
 | `starter/reference/placement.py` | The one reference file. |

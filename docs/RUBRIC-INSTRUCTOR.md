@@ -43,9 +43,10 @@ the script is the record. A fellow who used it and said so and a fellow who used
 it and did not both lose Section 3; only the second has a professionalism problem
 worth a conversation.
 
-**3. Read `docs/DESIGN.md` section 5 and `README.md`.** Section 5c tells you what
-they think is wrong with the design; 5d tells you where to stop looking. Both are
-faster than inferring it from the code.
+**3. Read `docs/DESIGN.md` section 5 and `README.md`.** Put 5a's diagram next to
+section 4's and read the delta — that is the fastest honest summary of what they
+built that exists. 5d tells you what they think is wrong with the design, and 5e
+tells you where to stop looking.
 
 ## The 30 points
 
@@ -72,8 +73,14 @@ common partial failure is adding the hours before checking whether the session
 was free, so a refused placement still costs the volunteer hours. Check
 `hours_committed` after a refusal.
 
-**What is diagnostic rather than scored.** `DESIGN.md` 5a and 5b are worth 2
-points between them, but they are the most useful thing in the submission: they
-show how a fellow turned a written requirement into classes, which is the thing
-a four-hour code sample cannot show on its own. Read them even when the code is
-obviously strong or obviously weak.
+**`DESIGN.md` section 5, the diagram.** Mark 5a on whether the diagram matches
+*their* code, not on whether it matches ours. A fellow who built something
+different from section 4 and drew it accurately gets the point; a fellow who
+copied section 4 back unchanged while their code plainly differs does not. An
+honest "nothing changed, and here is why" gets it.
+
+**What is diagnostic rather than scored.** Section 5 is worth 2 points, but it is
+the most useful thing in the submission: the diagram delta plus 5c show how a
+fellow turned a written requirement into classes, which is the thing a four-hour
+code sample cannot show on its own. Read it even when the code is obviously
+strong or obviously weak.
