@@ -5,6 +5,15 @@ Working document. Not fellow-facing. The five-day project on `main` is unchanged
 **Why.** Four hours in person, written alone, tells us what a fellow can do
 without help, and rehearses the shape of a take-home interview.
 
+**What is on this branch.** `README.md` is this plan. **`starter/` is the entire
+four-hour project** — everything a fellow receives, including their own
+`PROJECT.md`, `README.md`, `RUBRIC.md` and `docs/DESIGN.md`. `scripts/` holds the
+reference checker, which fellows do not get.
+
+The five-day project's files are deliberately **not** here. They were inherited
+from `main` when the branch was cut, which made the branch look unchanged when
+you opened it — the root `PROJECT.md` was still the five-day brief. They are
+removed. `main` still has every one of them and is untouched.
 
 ## Decided
 
