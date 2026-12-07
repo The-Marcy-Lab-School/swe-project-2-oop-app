@@ -1,14 +1,9 @@
 # Mod 2 Project, Scoped to Four Hours
 
-Working document. Not fellow-facing. The five-day project on `main` is unchanged.
+Working document. Not fellow-facing. The five-day project on `main` is unchanged until we agree to scoped down project.
 
 **Why.** Four hours in person, written alone, tells us what a fellow can do
 without help, and rehearses the shape of a take-home interview.
-
-**Why four hours is not a shortened five days.** Five days measures design
-judgment and persistence. Four hours measures whether the core patterns are in
-the hands. So the cut is not "less of everything" — it is **keep only what is
-invisible unless they write it, and hand over the rest.**
 
 > This file sits at `README.md` so it renders when you open the branch. Before
 > any merge it moves to `docs/` and `README.md` becomes the four-question file
@@ -43,11 +38,10 @@ One path. Four classes.
 
 Plus **one validating `@property`** they write, and **two pytest tests**.
 
-### The budget
+### The Time Allotment (4.5 hours with 0.5 hours for opening up project, getting directions, etc.)
 
-The room is booked for four and a half hours. **Thirty minutes is not build
+**Thirty minutes is not build
 time** — late arrivals, cloning, the virtual environment, one green `pytest`.
-The clock starts when every machine can run the starter.
 
 | Minutes | Elapsed | Work |
 | --- | --- | --- |
@@ -60,8 +54,6 @@ The clock starts when every machine can run the starter.
 | 10 | 3:45 | `README.md` answers, commit, submit |
 | 15 | 4:00 | Buffer |
 
-The first fifteen minutes are not slack — starting to type before reading the
-spec is the most common four-hour failure.
 
 **The budget goes in the code.** Each file they write opens with its own box, so
 a fellow knows they are behind without asking:
@@ -75,10 +67,6 @@ a fellow knows they are behind without asking:
 #  say in your README that you used it.
 # ============================================================
 ```
-
-No clock times. "Done by 1:05" is a second sum to do under pressure, and a
-fellow who lost ten minutes to an environment problem reads it as already having
-failed. Minutes-on-this-section needs no arithmetic.
 
 ## What we give them, and why
 
