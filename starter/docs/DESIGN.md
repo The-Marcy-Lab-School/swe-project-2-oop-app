@@ -25,7 +25,7 @@ how your code actually turned out and why.
 > lose them *and* all their kids at once. I need to stop saying yes on their
 > behalf.
 >
-> I don't need an app. I need something that won't let me double-book a session
+> I need something that won't let me double-book a session
 > and won't let me overload a volunteer."
 >
 > — The Director, The Homework Hub
