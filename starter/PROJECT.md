@@ -75,9 +75,7 @@ how long it should take and what to do if you run over.
 | 3 | `src/placement.py` | 50 min | `Placement`, and three methods that each **refuse unless the status is still `scheduled`** |
 | 4 | `src/program.py` | 50 min | Four methods, in the order they appear in the file |
 | 5 | `tests/test_program.py` | 25 min | Two tests |
-
-Then **15 minutes** on `docs/DESIGN.md` section 5, where you update the class
-diagram to match the code you wrote and say what changed.
+| 6 | `docs/DESIGN.md` | 15 min | Update the class diagram to match the code you wrote and say what changed |
 
 Every rule has a number — R1 to R7 — and they are all listed in
 `docs/DESIGN.md` **section 3**. The files point you at the ones they need.
