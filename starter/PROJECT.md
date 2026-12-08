@@ -16,8 +16,8 @@ is tracked in a group chat and on a clipboard.
 - **Volunteers burn out.** The ones who say yes to everything quit within weeks,
   and when they go the program loses them *and* all of their students at once.
 
-The director is not asking for an app. They are asking for something that will
-not let them double-book a session and will not let them overload a volunteer.
+The director is asking for something that will
+not let volunteers double-book a session and will not let volunteers take on too much work.
 
 **What you have been given.** A product developer has already interviewed the
 director. They turned what the director said into five numbered feature
