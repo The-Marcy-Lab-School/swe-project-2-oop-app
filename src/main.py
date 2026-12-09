@@ -1,11 +1,17 @@
-# Start your application here.
-#
-# Run it with:  python3 src/main.py
-#
-# The brief is in PROJECT.md. Two things this file needs before you submit:
-#
-#   1. The menu and the entry point live here, behind an
-#      `if __name__ == "__main__":` guard. Requirement 8 asks for that guard,
-#      so it is yours to write.
-#   2. Requirement 8 also asks for at least three modules. Move each class into
-#      its own file as you write it, and import them here.
+"""The main entry point for the application."""
+
+from datetime import date
+
+from menu import show_menu
+from sample_data import build_sample_library
+
+
+def start_app():
+    library = build_sample_library(date.today())
+    print(f'Welcome to {library.name}!')
+    show_menu(library)
+    print('Goodbye!')
+
+
+if __name__ == "__main__":
+    start_app()
