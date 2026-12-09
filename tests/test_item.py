@@ -3,11 +3,16 @@
 from item import Item
 
 
-def test_item_is_lent_for_seven_days():
+def test_item_is_lent_for_five_days():
     item = Item('Extension Ladder', 'good')
-    assert item.loan_days() == 7
+    assert item.loan_days() == 5, (
+        f'A plain Item should be lent for 5 days, '
+        f'but loan_days() returned {item.loan_days()}.')
 
 
 def test_description_names_the_item_its_condition_and_its_loan_days():
     item = Item('Extension Ladder', 'good')
-    assert item.description() == 'Extension Ladder (good), lent for 7 days'
+    expected = 'Extension Ladder (good), loan period: 5 days'
+    assert item.description() == expected, (
+        f'The description of a plain Item should be {expected!r}, '
+        f'but it was {item.description()!r}.')

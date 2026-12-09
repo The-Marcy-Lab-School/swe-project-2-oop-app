@@ -9,8 +9,8 @@ from datetime import timedelta
 
 
 class Loan:
-    def __init__(self, number, member, item, checkout_date):
-        self.number = number
+    def __init__(self, loan_id, member, item, checkout_date):
+        self.loan_id = loan_id
         self.member = member
         self.item = item
         self.checkout_date = checkout_date
@@ -36,4 +36,4 @@ class Loan:
         self._status = 'lost'
 
     def __repr__(self):
-        return f'Loan(#{self.number}, {self.member.name!r}, {self.item.name!r}, {self.status!r})'
+        return f'Loan(#{self.loan_id}, {self.member.name!r}, {self.item.name!r}, {self.status!r})'

@@ -16,7 +16,7 @@ class Library:
         self._members = {}
         self._loans = []
         # The library issues loan numbers, so every library counts from 501
-        self._next_number = 501
+        self._next_loan_id = 501
 
     # Each collection can be read through a property. The property returns a new
     # list, so code outside the library cannot add or remove anything without
@@ -52,9 +52,9 @@ class Library:
                 return item
         return None
 
-    def find_loan(self, number):
+    def find_loan(self, loan_id):
         for loan in self._loans:
-            if loan.number == number:
+            if loan.loan_id == loan_id:
                 return loan
         return None
 
@@ -73,15 +73,20 @@ class Library:
     def open_loans_for(self, member):
         return [loan for loan in self.loans_for(member) if loan.is_open()]
 
+    # TICKET 5: make check_out refuse a broken item
     def check_out(self, member, item, today):
-        # Both rules are checked before anything changes, so a refused
-        # checkout leaves the library exactly as it was.
         if self.is_on_loan(item):
             raise ValueError(f'{item.name} is already on loan.')
+
         if len(self.open_loans_for(member)) >= member.borrowing_limit:
-            raise ValueError(f'{member.name} has reached their borrowing limit '
-                             f'({member.borrowing_limit}).')
-        loan = Loan(self._next_number, member, item, today)
-        self._next_number += 1
+            raise ValueError(f'{member.name} has reached their borrowing limit ({member.borrowing_limit}).')
+
+        # check_out is responsible for creating Loan instances
+        loan = Loan(self._next_loan_id, member, item, today)
+        self._next_loan_id += 1
         self._loans.append(loan)
         return loan
+
+    # TICKET 3: write the inventory_report method here, as a method of Library.
+    # Use exactly that name: inventory_report
+

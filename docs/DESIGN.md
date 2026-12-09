@@ -19,7 +19,7 @@ classDiagram
         -_items: list
         -_members: dict
         -_loans: list
-        -_next_number: int
+        -_next_loan_id: int
         +items: list
         +members: list
         +loans: list
@@ -27,7 +27,7 @@ classDiagram
         +add_member(member) Member
         +find_member(email) Member
         +find_item(name) Item
-        +find_loan(number) Loan
+        +find_loan(loan_id) Loan
         +is_on_loan(item) bool
         +items_on_shelf() list
         +loans_for(member) list
@@ -47,7 +47,7 @@ classDiagram
         +borrowing_limit: int
     }
     class Loan {
-        +number: int
+        +loan_id: int
         +member: Member
         +item: Item
         +checkout_date: date
@@ -69,11 +69,11 @@ classDiagram
 
 **`Library`**
 
-- **Owns:** its name, every item in the catalog, every registered member, every loan, and the next loan number
+- **Owns:** its name, every item in the catalog, every registered member, every loan, and the next loan ID
 - **Can do:** add an item, register a member, find a member, an item, or a loan, say whether an item is on loan, list the items on the shelf, list a member's loans, and check an item out to a member
 - **Non-public:**
   - `_items`, `_members`, and `_loans`: each can be read through a property that hands back a new list, so code outside the library cannot add or remove anything. If any code could add a loan to `_loans` directly, an item could be lent to two members at once, because only `check_out()` checks that the item is on the shelf.
-  - `_next_number`: if any code could change it, two loans could get the same number, and the desk could not tell them apart.
+  - `_next_loan_id`: if any code could change it, two loans could get the same ID, and the desk could not tell them apart.
 
 **`Item`**
 
@@ -90,7 +90,7 @@ classDiagram
 
 **`Loan`**
 
-- **Owns:** its number, the member who borrowed, the item they borrowed, the checkout date, the due date, and its status
+- **Owns:** its loan ID, the member who borrowed, the item they borrowed, the checkout date, the due date, and its status
 - **Can do:** say whether it is still open, be returned, and be marked lost
 - **Non-public:**
   - `_status`: only `return_item()` and `mark_lost()` may change it, so a status is always one of the three in section 4. `status` is a read-only property, so other code can still read it.
@@ -121,20 +121,17 @@ classDiagram
 
 **Status-by-method table.**
 
-**`'checked_out'`**
+- **When a loan's status is `'checked_out'`...**
+  - `return_item()`: moves to `'returned'`
+  - `mark_lost()`: moves to `'lost'`
 
-- `return_item()`: moves to `'returned'`
-- `mark_lost()`: moves to `'lost'`
+- **When a loan's status is `'returned'`...**
+  - `return_item()`: stays `'returned'`; nothing refuses the call
+  - `mark_lost()`: moves to `'lost'`; nothing refuses the call
 
-**`'returned'`**
-
-- `return_item()`: stays `'returned'`; nothing refuses the call
-- `mark_lost()`: moves to `'lost'`; nothing refuses the call
-
-**`'lost'`**
-
-- `return_item()`: moves to `'returned'`; nothing refuses the call
-- `mark_lost()`: stays `'lost'`; nothing refuses the call
+- **When a loan's status is `'lost'`...**
+  - `return_item()`: moves to `'returned'`; nothing refuses the call
+  - `mark_lost()`: stays `'lost'`; nothing refuses the call
 
 **Creator.**
 

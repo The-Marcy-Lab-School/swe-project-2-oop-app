@@ -5,20 +5,27 @@ import pytest
 
 def test_check_out_creates_a_loan_for_that_member_and_item(library, maya, trumpet, today):
     loan = library.check_out(maya, trumpet, today)
-    assert loan.member is maya
-    assert loan.item is trumpet
-    assert loan in library.loans
+    assert loan.member is maya, (
+        f'The loan should belong to Maya, but it belongs to {loan.member!r}.')
+    assert loan.item is trumpet, (
+        f'The loan should be for the trumpet, but it is for {loan.item!r}.')
+    assert loan in library.loans, (
+        "check_out() should add the new loan to the library's loans, but the loan is not there.")
 
 
 def test_an_item_on_loan_is_not_on_the_shelf(library, drill, hammer):
-    assert drill not in library.items_on_shelf()
-    assert hammer in library.items_on_shelf()
+    on_shelf = library.items_on_shelf()
+    assert drill not in on_shelf, (
+        'Maya is holding the drill, so the drill should not be on the shelf, but it is.')
+    assert hammer in on_shelf, (
+        'Maya returned the hammer, so the hammer should be on the shelf, but it is not.')
 
 
 def test_a_returned_item_is_back_on_the_shelf(library, maya, drill):
     loan = library.open_loans_for(maya)[0]
     loan.return_item()
-    assert drill in library.items_on_shelf()
+    assert drill in library.items_on_shelf(), (
+        'After Maya returns the drill, the drill should be on the shelf, but it is not.')
 
 
 def test_check_out_refuses_an_item_that_is_already_on_loan(library, maya, drill, today):
@@ -35,5 +42,8 @@ def test_a_refused_check_out_creates_no_loan(library, jordan, trumpet, today):
     loans_before = len(library.loans)
     with pytest.raises(ValueError):
         library.check_out(jordan, trumpet, today)
-    assert len(library.loans) == loans_before
-    assert trumpet in library.items_on_shelf()
+    assert len(library.loans) == loans_before, (
+        f'A refused checkout should create no loan. The library had {loans_before} loans '
+        f'before the refusal and has {len(library.loans)} after it.')
+    assert trumpet in library.items_on_shelf(), (
+        'After a refused checkout, the trumpet should still be on the shelf, but it is not.')

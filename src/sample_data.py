@@ -13,13 +13,17 @@ from member import Member
 def build_sample_library(today):
     library = Library('The Library of Things')
 
-    drill = Item('Cordless Drill', 'good')
-    hammer = Item('Claw Hammer', 'new')
-    sander = Item('Electric Sander', 'broken')
-    laptop = Item('ThinkPad Laptop', 'good')
-    tablet = Item('Drawing Tablet', 'new')
-    trumpet = Item('Trumpet', 'good')
-    snare = Item('Snare Drum', 'good')
+    # TICKET 1: once you have written Tool, Computer, and Instrument, create
+    # each item below as its own kind. The comment on each line names the
+    # class to use and the value of that kind's own attribute. Keep every
+    # name and condition as it is.
+    drill = Item('Cordless Drill', 'good')      # Tool, is_powered=True
+    hammer = Item('Claw Hammer', 'new')         # Tool, is_powered=False
+    sander = Item('Electric Sander', 'broken')  # Tool, is_powered=True
+    laptop = Item('ThinkPad Laptop', 'good')    # Computer, storage_capacity='256 GB'
+    tablet = Item('Drawing Tablet', 'new')      # Computer, storage_capacity='64 GB'
+    trumpet = Item('Trumpet', 'good')           # Instrument, family='brass'
+    snare = Item('Snare Drum', 'good')          # Instrument, family='percussion'
 
     for item in (drill, hammer, sander, laptop, tablet, trumpet, snare):
         library.add_item(item)

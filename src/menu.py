@@ -7,7 +7,7 @@ from member import Member
 
 def describe(loan):
     day = loan.due_date.strftime('%a %b %d')
-    return f'#{loan.number}: {loan.member.name}, {loan.item.name}, due {day}, {loan.status}'
+    return f'#{loan.loan_id}: {loan.member.name}, {loan.item.name}, due {day}, {loan.status}'
 
 
 def ask_for_member(library):
@@ -35,15 +35,15 @@ def choose_item(library):
 
 
 def choose_loan(library):
-    choice = input('Enter the loan number: ').strip()
+    choice = input('Enter the loan id: ').strip()
     try:
-        number = int(choice)
+        loan_id = int(choice)
     except ValueError:
         print(f'"{choice}" is not a number.')
         return None
-    loan = library.find_loan(number)
+    loan = library.find_loan(loan_id)
     if loan is None:
-        print(f'There is no loan #{number}.')
+        print(f'There is no loan #{loan_id}.')
     return loan
 
 
@@ -70,6 +70,7 @@ def check_out(library, today):
     item = choose_item(library)
     if item is None:
         return
+    
     # The library raises a ValueError when it refuses a checkout. Catching it
     # here lets the menu print the reason and keep running.
     try:
@@ -118,6 +119,9 @@ def show_loans(library):
         print(describe(loan))
 
 
+# TICKET 3: add a menu option named "Inventory report" to show_menu() below.
+# The option calls library.inventory_report() and prints each line of the
+# list it returns. "Exit" stays the last option.
 def show_menu(library):
     is_running = True
     while is_running:
