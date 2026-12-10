@@ -1,6 +1,20 @@
-# Mod 2 Project: The Library of Things
+# Mod 2 Object-Oriented Programming Project: The Library of Things
 
 **Four hours. On your own. No third-party AI but you can use the GitBook / Lessons in the LMS + Tutor Mode**
+
+Welcome to your Object-Oriented Programming Project! You've learned how to create and design class systems, enforce rules through refusals, and write sophisticated re-usable logic with higher-order functions and decorators. Now it is time to apply those skill to build a new project!
+
+Unlike your Mod 1 Project, you will not be building this from scratch. Once you land your first job, you will almost certainly be dropped into a codebase, be asked to understand it, and then be tasked with adding to it. That is what you will be doing here today. In this repository is an existing and functional "Library of Things" CLI application and you will have 5 hours to add new features as requested by the stakeholder.
+
+This is Part 1 of your assessment for Module 2. After completing this project you will complete a Yoodli Interview with three parts:
+
+1. Explain core concepts about Object-Oriented Programming
+2. Explain elements of the project you are building here
+3. Reason about code that you haven't seen before
+
+You can do this!
+
+**Table of Contents:**
 
 - [The situation](#the-situation)
 - [Setup steps (about 15 minutes)](#setup-steps-about-15-minutes)
@@ -161,6 +175,13 @@ The names in each ticket are exact. Use the same class names, method names, and 
 
 ### Ticket 1: Three kinds of item (about 45 minutes)
 
+**Skills Assessed:**
+
+- Writing a subclass
+- Reusing the parent class's methods
+- Overriding a method
+- Creating instances of a subclass
+
 The library lends three kinds of item, and each kind is lent for a different number of days. Each kind also has one fact that the other kinds do not have.
 
 In `src/item.py`, write three subclasses of `Item`:
@@ -204,6 +225,14 @@ Then, in `src/sample_data.py`, replace the seven `Item(...)` lines so that each 
 
 ### Ticket 2: An instrument's family (about 20 minutes)
 
+**Skills Assessed:**
+
+- Writing a property
+- Refusing a value that breaks a rule
+- Writing an error message that says why
+- Enforcing a rule when an object is created
+- Leaving the data unchanged after a refusal
+
 An instrument's family must be one of `'wind'`, `'brass'`, `'percussion'`, or `'string'`. Today, `Instrument('Kazoo', 'good', family='plastic')` would be stored without complaint.
 
 Make `family` a validating property on `Instrument`.
@@ -220,6 +249,14 @@ Make `family` a validating property on `Instrument`.
 ---
 
 ### Ticket 3: The inventory report (about 30 minutes)
+
+**Skills Assessed:**
+
+- Returning data instead of printing it
+- Reusing existing code
+- Using polymorphism
+- Adding a feature to existing code
+- Keeping existing behavior working
 
 The director wants to see everything the library owns in one place, whether or not it is on the shelf.
 
@@ -245,6 +282,16 @@ This ticket does not need tickets 1 and 2. If your subclasses are not finished, 
 
 ### Ticket 4: Loans that refuse (about 45 minutes)
 
+**Skills Assessed:**
+
+- Refusing an action that breaks a rule
+- Writing an error message that says why
+- Leaving the data unchanged after a refusal
+- Keeping existing behavior working
+- Writing a decorator
+- Applying a decorator
+- Removing repeated code
+
 A loan's status should only ever change once: from `'checked_out'` to `'returned'`, or from `'checked_out'` to `'lost'`. Today nothing stops `return_item()` or `mark_lost()` from running on a loan that is already returned or already lost.
 
 This ticket has two parts. Finish and commit part A before you start part B.
@@ -267,6 +314,12 @@ This ticket has two parts. Finish and commit part A before you start part B.
 
 ### Ticket 5: Broken items stay on the shelf (about 15 minutes)
 
+**Skills Assessed:**
+
+- Refusing an action that breaks a rule
+- Writing an error message that says why
+- Leaving the data unchanged after a refusal
+
 The library must never lend an item whose condition is `'broken'`. Today the Electric Sander is broken and can be checked out.
 
 In `src/library.py`, make `Library.check_out()` refuse a broken item.
@@ -282,6 +335,13 @@ In `src/library.py`, make `Library.check_out()` refuse a broken item.
 ---
 
 ### Ticket 6: Two tests (about 25 minutes)
+
+**Skills Assessed:**
+
+- Testing that code raises an error
+- Testing that a refusal changed nothing
+- Testing your own code
+- Naming a test for what it proves
 
 In `my_tests/test_refusals.py`, write the two tests that are named there. Both tests are about **one refusal that you wrote** in ticket 2, 4, or 5. You choose which refusal to test!
 
@@ -305,6 +365,13 @@ pytest my_tests
 
 ### Ticket 7: Update the design document (about 20 minutes)
 
+**Skills Assessed:**
+
+- Updating a class diagram
+- Describing what each class owns and does
+- Documenting the rules the code enforces
+- Critiquing a design
+
 `docs/DESIGN.md` describes the system before your tickets. Update it so that a new teammate could read it and trust it.
 
 **Requirements:**
@@ -319,89 +386,88 @@ pytest my_tests
 
 ### Ticket 1: three kinds of item (10 points)
 
-| Point | For                                                                                                                 |
-| ----- | ------------------------------------------------------------------------------------------------------------------- |
-| 1     | `Tool` is a subclass of `Item` and stores `is_powered`                                                              |
-| 1     | `Computer` is a subclass of `Item` and stores `storage_capacity`                                                    |
-| 1     | `Instrument` is a subclass of `Item` and stores `family`                                                            |
-| 1     | All three subclasses store `name` and `condition` by reusing `Item.__init__()`, and none repeats its assignments    |
-| 1     | `loan_days()` returns 2 for a tool                                                                                  |
-| 1     | `loan_days()` returns 7 for a computer                                                                              |
-| 1     | `loan_days()` returns 14 for an instrument                                                                          |
-| 1     | Each subclass's `description()` includes the name, the condition, the loan period, and that kind's own fact         |
-| 1     | Each subclass's `description()` uses the result of `Item`'s `description()` and does not build the first part again |
-| 1     | `sample_data.py` creates each of the seven items as its own kind, with the values the ticket gives                  |
+| Point | For                                                                                                                 | Skills                             |
+| ----- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| 1     | `Tool` is a subclass of `Item` and stores `is_powered`                                                              | Writing a subclass                 |
+| 1     | `Computer` is a subclass of `Item` and stores `storage_capacity`                                                    | Writing a subclass                 |
+| 1     | `Instrument` is a subclass of `Item` and stores `family`                                                            | Writing a subclass                 |
+| 1     | All three subclasses store `name` and `condition` by reusing `Item.__init__()`, and none repeats its assignments    | Reusing the parent class's methods |
+| 1     | `loan_days()` returns 2 for a tool                                                                                  | Overriding a method                |
+| 1     | `loan_days()` returns 7 for a computer                                                                              | Overriding a method                |
+| 1     | `loan_days()` returns 14 for an instrument                                                                          | Overriding a method                |
+| 1     | Each subclass's `description()` includes the name, the condition, the loan period, and that kind's own fact         | Overriding a method                |
+| 1     | Each subclass's `description()` uses the result of `Item`'s `description()` and does not build the first part again | Reusing the parent class's methods |
+| 1     | `sample_data.py` creates each of the seven items as its own kind, with the values the ticket gives                  | Creating instances of a subclass   |
 
 ### Ticket 2: an instrument's family (5 points)
 
-| Point | For                                                                                                   |
-| ----- | ----------------------------------------------------------------------------------------------------- |
-| 1     | `family` is a property that reads a non-public attribute                                              |
-| 1     | The setter raises `ValueError` for a family that is not one of the four, and accepts each of the four |
-| 1     | The message names the bad value                                                                       |
-| 1     | The rule is checked when an instrument is created                                                     |
-| 1     | After a refused assignment, the family is what it was before                                          |
+| Point | For                                                                                                   | Skills                                     |
+| ----- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| 1     | `family` is a property that reads a non-public attribute                                              | Writing a property                         |
+| 1     | The setter raises `ValueError` for a family that is not one of the four, and accepts each of the four | Refusing a value that breaks a rule        |
+| 1     | The message names the bad value                                                                       | Writing an error message that says why     |
+| 1     | The rule is checked when an instrument is created                                                     | Enforcing a rule when an object is created |
+| 1     | After a refused assignment, the family is what it was before                                          | Leaving the data unchanged after a refusal |
 
 ### Ticket 3: the inventory report (6 points)
 
-| Point | For                                                                                                                                   |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 1     | `inventory_report()` returns a list with one string for each item, in catalog order, and each string contains that item's description |
-| 1     | Each string ends with ` -- on loan` or ` -- on the shelf`, and the ending is correct for that item                                    |
-| 1     | `inventory_report()` contains no `isinstance()` and no `type()`                                                                       |
-| 1     | The menu has an option named `Inventory report`                                                                                       |
-| 1     | Choosing that option prints every line of the report                                                                                  |
-| 1     | `Exit` is still the last option, and it still ends the program                                                                        |
+| Point | For                                                                                                                                   | Skills                                |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| 1     | `inventory_report()` returns a list with one string for each item, in catalog order, and each string contains that item's description | Returning data instead of printing it |
+| 1     | Each string ends with ` -- on loan` or ` -- on the shelf`, and the ending is correct for that item                                    | Reusing existing code                 |
+| 1     | `inventory_report()` contains no `isinstance()` and no `type()`                                                                       | Using polymorphism                    |
+| 1     | The menu has an option named `Inventory report`                                                                                       | Adding a feature to existing code     |
+| 1     | Choosing that option prints every line of the report                                                                                  | Adding a feature to existing code     |
+| 1     | `Exit` is still the last option, and it still ends the program                                                                        | Keeping existing behavior working     |
 
 ### Ticket 4: loans that refuse (8 points)
 
-| Point | For                                                                                    |
-| ----- | -------------------------------------------------------------------------------------- |
-| 1     | Part A: `return_item()` raises `ValueError` on a loan that is `'returned'` or `'lost'` |
-| 1     | Part A: `mark_lost()` raises `ValueError` on a loan that is `'returned'` or `'lost'`   |
-| 1     | Part A: each message says what the loan's status already is                            |
-| 1     | Part A: after a refusal, the status is what it was before                              |
-| 1     | Part A: both methods still work on a loan that is `'checked_out'`                      |
-| 1     | Part B: a decorator named `requires_checked_out` performs the check                    |
-| 1     | Part B: the decorator is applied to both `return_item()` and `mark_lost()`             |
-| 1     | Part B: neither method repeats the check inside its own body                           |
+| Point | For                                                                                    | Skills                                     |
+| ----- | -------------------------------------------------------------------------------------- | ------------------------------------------ |
+| 1     | Part A: `return_item()` raises `ValueError` on a loan that is `'returned'` or `'lost'` | Refusing an action that breaks a rule      |
+| 1     | Part A: `mark_lost()` raises `ValueError` on a loan that is `'returned'` or `'lost'`   | Refusing an action that breaks a rule      |
+| 1     | Part A: each message says what the loan's status already is                            | Writing an error message that says why     |
+| 1     | Part A: after a refusal, the status is what it was before                              | Leaving the data unchanged after a refusal |
+| 1     | Part A: both methods still work on a loan that is `'checked_out'`                      | Keeping existing behavior working          |
+| 1     | Part B: a decorator named `requires_checked_out` performs the check                    | Writing a decorator                        |
+| 1     | Part B: the decorator is applied to both `return_item()` and `mark_lost()`             | Applying a decorator                       |
+| 1     | Part B: neither method repeats the check inside its own body                           | Removing repeated code                     |
 
 ### Ticket 5: broken items stay on the shelf (3 points)
 
-| Point | For                                                                                                                       |
-| ----- | ------------------------------------------------------------------------------------------------------------------------- |
-| 1     | `check_out()` raises `ValueError` for an item whose condition is `'broken'`, and still lends items in any other condition |
-| 1     | The message names the broken item                                                                                         |
-| 1     | A refused checkout creates no loan, and the item stays on the shelf                                                       |
+| Point | For                                                                                                                       | Skills                                     |
+| ----- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| 1     | `check_out()` raises `ValueError` for an item whose condition is `'broken'`, and still lends items in any other condition | Refusing an action that breaks a rule      |
+| 1     | The message names the broken item                                                                                         | Writing an error message that says why     |
+| 1     | A refused checkout creates no loan, and the item stays on the shelf                                                       | Leaving the data unchanged after a refusal |
 
 ### Ticket 6: two tests (4 points)
 
-| Point | For                                                                         |
-| ----- | --------------------------------------------------------------------------- |
-| 1 | The first test passes, and it uses `pytest.raises(ValueError)` to prove that a refusal raises |
-| 1     | The second test passes, and it proves that the same refusal changed nothing |
-| 1     | Both tests are about a refusal that you wrote in ticket 2, 4, or 5          |
-| 1     | Each test's name says what the test proves                                  |
+| Point | For                                                                                           | Skills                                 |
+| ----- | --------------------------------------------------------------------------------------------- | -------------------------------------- |
+| 1     | The first test passes, and it uses `pytest.raises(ValueError)` to prove that a refusal raises | Testing that code raises an error      |
+| 1     | The second test passes, and it proves that the same refusal changed nothing                   | Testing that a refusal changed nothing |
+| 1     | Both tests are about a refusal that you wrote in ticket 2, 4, or 5                            | Testing your own code                  |
+| 1     | Each test's name says what the test proves                                                    | Naming a test for what it proves       |
 
 ### Ticket 7: the design document (4 points)
 
-| Point | For                                                                                                                              |
-| ----- | -------------------------------------------------------------------------------------------------------------------------------- |
-| 1     | The class diagram in section 1 shows the classes and the method you added, and how the new classes relate to `Item`              |
-| 1     | Section 2 says what each class you added owns and can do, and lists what you added to `Library`                                  |
-| 1     | The status-by-method table in section 4 says what your code does now for every status and method                                 |
-| 1     | Section 5 names one thing about the design that you think is wrong, what could go wrong because of it, and what you would change |
+| Point | For                                                                                                                              | Skills                                   |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| 1     | The class diagram in section 1 shows the classes and the method you added, and how the new classes relate to `Item`              | Updating a class diagram                 |
+| 1     | Section 2 says what each class you added owns and can do, and lists what you added to `Library`                                  | Describing what each class owns and does |
+| 1     | The status-by-method table in section 4 says what your code does now for every status and method                                 | Documenting the rules the code enforces  |
+| 1     | Section 5 names one thing about the design that you think is wrong, what could go wrong because of it, and what you would change | Critiquing a design                      |
 
 ### Craft (applied across the whole project)
 
 Each fault below takes 1 point off the total, and craft takes off 3 points at most.
 
-| Points | For                                                                                           |
-| ------ | --------------------------------------------------------------------------------------------- |
-| −1 | One or more of the 22 tests that passed before you started now fails |
-| −1 | `python src/main.py` does not run from a fresh clone of your `draft` branch |
-| −1     | Dead or commented-out code is left behind                                                     |
-| −1     | A refusal message that a user could not understand, or a name that does not say what it holds |
+| Points | For                                                                                           | Skills                            |
+| ------ | --------------------------------------------------------------------------------------------- | --------------------------------- |
+| −1     | One or more of the 22 tests that passed before you started now fails                          | Keeping existing behavior working |
+| −1     | `python src/main.py` does not run from a fresh clone of your `draft` branch                   | Committing working code           |
+| −1     | A refusal message that a user could not understand, or a name that does not say what it holds | Writing clear messages and names  |
 
 ### What is not marked
 
