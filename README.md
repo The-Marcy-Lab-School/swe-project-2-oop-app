@@ -380,7 +380,7 @@ pytest my_tests
 - **The status-by-method table in section 4 is corrected.** After ticket 4, that table is wrong: it says that nothing refuses `return_item()` or `mark_lost()` on a loan that is already `'returned'` or `'lost'`. Rewrite each entry so that it says what your code does now.
 - **Section 5 names one thing about the design that you think is wrong**, what could go wrong because of it, and what you would change.
 
-## Rubric: 40 points
+## Rubric: 43 points
 
 **Each row is one point, and each ticket is marked on its own.** A row earns its point when the code does what the row says. The tests in `tests/` check most rows of tickets 1 to 5, so a passing ticket test is a row earned. The rows about how the code is written, such as reusing `Item.__init__()`, are marked by reading your code, and so are tickets 6 and 7. No points are withheld from one ticket because another ticket is unfinished. Nothing is marked that is not on this list.
 
@@ -461,13 +461,11 @@ pytest my_tests
 
 ### Craft (applied across the whole project)
 
-Each fault below takes 1 point off the total, and craft takes off 3 points at most.
-
 | Points | For                                                                                           | Skills                            |
 | ------ | --------------------------------------------------------------------------------------------- | --------------------------------- |
-| −1     | One or more of the 22 tests that passed before you started now fails                          | Keeping existing behavior working |
-| −1     | `python src/main.py` does not run from a fresh clone of your `draft` branch                   | Committing working code           |
-| −1     | A refusal message that a user could not understand, or a name that does not say what it holds | Writing clear messages and names  |
+| 1     | None of the 22 tests that passed before you started now fails                          | Keeping existing behavior working |
+| 1     | `python src/main.py` runs from a fresh clone of your `draft` branch                   | Committing working code           |
+| 1     | All refusal messages are easily understood by a user and variable names describe what they hold | Writing clear messages and names  |
 
 ### What is not marked
 
